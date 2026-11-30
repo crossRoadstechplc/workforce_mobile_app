@@ -13,6 +13,9 @@ import '../data/report_models.dart';
 
 const _logoAsset = 'assets/brand/report-logo.png';
 
+/// "Prepared by" on every report (matches REPORT_PREPARER in the backend snapshot).
+const reportPreparer = 'Workforce System';
+
 const _text = PdfColor.fromInt(0xFF0F172A);
 const _body = PdfColor.fromInt(0xFF334155);
 const _muted = PdfColor.fromInt(0xFF64748B);
@@ -35,28 +38,6 @@ const _toneWarning = _Tone(PdfColor.fromInt(0xFFB45309), PdfColor.fromInt(0xFFFF
 const _toneDanger = _Tone(PdfColor.fromInt(0xFFDC2626), PdfColor.fromInt(0xFFFEF2F2));
 const _toneNeutral = _Tone(_muted, _hairline);
 
-const _stateLabel = {
-  'PRESENT': 'Present',
-  'LATE': 'Late',
-  'MISSING_CHECKOUT': 'No checkout',
-  'OPEN': 'Open',
-  'LEAVE': 'Leave',
-  'HOLIDAY': 'Holiday',
-  'OFF': 'Off',
-  'ABSENT': 'Absent',
-};
-
-const _stateTone = {
-  'PRESENT': _toneSuccess,
-  'LATE': _toneWarning,
-  'MISSING_CHECKOUT': _toneWarning,
-  'OPEN': _tonePrimary,
-  'LEAVE': _tonePrimary,
-  'HOLIDAY': _toneNeutral,
-  'OFF': _toneNeutral,
-  'ABSENT': _toneDanger,
-};
-
 const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 String fmtDate(String? key) {
@@ -77,12 +58,24 @@ String fmtMinutes(int min) {
   return h > 0 ? '${h}h ${m.toString().padLeft(2, '0')}m' : '${m}m';
 }
 
-String _fmtDays(double n) => n == n.roundToDouble() ? n.toInt().toString() : n.toStringAsFixed(2).replaceFirst(RegExp(r'0$'), '');
+/// Leave / day values in whole or half days. Ledger balances can hold schedule-weighted fractions
+/// (e.g. 11.84); they are rounded to the nearest half day for display.
+String fmtDays(double n) {
+  final half = (n * 2).round() / 2;
+  return half == half.roundToDouble() ? half.toInt().toString() : half.toStringAsFixed(1);
+}
 
+String _fmtPercent(double n) => n == n.roundToDouble() ? n.toInt().toString() : n.toStringAsFixed(2).replaceFirst(RegExp(r'0$'), '');
+
+/// `First_Middle_Last_<from>_to_<to>_report.pdf`
 String employeeReportFilename(EmployeeReportDetail d) {
   final e = d.snapshot.employee;
-  final name = '${e.firstName}_${e.lastName}'.replaceAll(RegExp(r'[<>:"/\\|?*\s]+'), '_');
-  return '${d.summary.number}_${name}_${d.snapshot.from}_${d.snapshot.to}.pdf';
+  final name = [e.firstName, e.middleName, e.lastName]
+      .whereType<String>()
+      .where((x) => x.isNotEmpty)
+      .join('_')
+      .replaceAll(RegExp(r'[<>:"/\\|?*\s]+'), '_');
+  return '${name}_${d.snapshot.from}_to_${d.snapshot.to}_report.pdf';
 }
 
 /// Fonts: bundled Roboto (works offline, full Latin punctuation) with Noto Sans Ethiopic as a
@@ -138,6 +131,8 @@ Future<Uint8List> buildEmployeeReportPdf(EmployeeReportDetail detail) async {
         if (s.remarks != null) ...[pw.SizedBox(height: 10), ..._remarksBox(s)],
         pw.SizedBox(height: 12),
         ..._worksheet(s),
+        pw.SizedBox(height: 10),
+        ..._attendanceDetails(s),
         _signatures(s),
       ],
     ),
@@ -176,7 +171,7 @@ pw.Widget _header(EmployeeReportDetail d, pw.MemoryImage? logo) {
             pw.SizedBox(height: 4),
             pw.Text('EMPLOYEE REPORT', style: _st(13, bold: true, color: _primary, spacing: 0.8)),
             pw.SizedBox(height: 2),
-            pw.Text('${d.summary.number} · Generated ${fmtDate(s.generatedAt)} by ${s.createdByName}', style: _st(7, color: _muted)),
+            pw.Text('${d.summary.number} · Generated ${fmtDate(s.generatedAt)} by $reportPreparer', style: _st(7, color: _muted)),
             pw.SizedBox(height: 2),
             pw.Text('Period: ${fmtDate(s.from)} – ${fmtDate(s.to)} (${s.days} days)', style: _st(7.2, bold: true, color: _body)),
           ],
@@ -190,20 +185,30 @@ pw.Widget _identity(ReportSnapshot s) {
   final e = s.employee;
   final statusTone = e.status == 'ACTIVE' ? _toneSuccess : _toneNeutral;
   final schedule = [e.scheduleName, e.scheduleSummary].whereType<String>().join(' · ');
-  final items = <(String, String?)>[
-    ('Employee code', e.code),
-    ('Office', e.office),
-    ('Department', e.department),
-    ('Job title', e.jobTitle),
-    ('Schedule', schedule.isEmpty ? null : schedule),
-    ('Supervisor', e.supervisor),
-    ('Hire date', fmtDate(e.hireDate)),
-    ('Years of service', e.serviceLabel),
-    ('Email', e.email),
-    ('Phone', e.phone),
-    ('Late grace', e.lateGraceMinutes == null ? null : '${e.lateGraceMinutes} min'),
-    ('Timezone', e.officeTimezone),
+  // (label, value, column span) laid out on a 4-column grid; the schedule gets two columns.
+  final items = <(String, String?, int)>[
+    ('Employee code', e.code, 1),
+    ('Office', e.office, 1),
+    ('Department', e.department, 1),
+    ('Job title', e.jobTitle, 1),
+    (e.lateGraceMinutes == null ? 'Schedule' : 'Schedule · ${e.lateGraceMinutes} min late grace', schedule.isEmpty ? null : schedule, 2),
+    ('Supervisor', e.supervisor, 1),
+    ('Hire date', fmtDate(e.hireDate), 1),
+    ('Years of service', e.serviceLabel, 1),
+    ('Email', e.email, 1),
+    ('Phone', e.phone, 1),
+    ('Timezone', e.officeTimezone, 1),
   ];
+  final gridRows = <List<(String, String?, int)>>[];
+  var used = 4;
+  for (final item in items) {
+    if (used + item.$3 > 4) {
+      gridRows.add([]);
+      used = 0;
+    }
+    gridRows.last.add(item);
+    used += item.$3;
+  }
   return pw.Column(
     crossAxisAlignment: pw.CrossAxisAlignment.start,
     children: [
@@ -239,14 +244,15 @@ pw.Widget _identity(ReportSnapshot s) {
         ],
       ),
       pw.SizedBox(height: 8),
-      for (var i = 0; i < items.length; i += 4)
+      for (final row in gridRows)
         pw.Padding(
           padding: const pw.EdgeInsets.only(bottom: 5),
           child: pw.Row(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              for (final (label, value) in items.sublist(i, (i + 4).clamp(0, items.length)))
+              for (final (label, value, span) in row)
                 pw.Expanded(
+                  flex: span,
                   child: pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
@@ -370,6 +376,7 @@ pw.Widget _table(
   bool boxed = true,
   _Tone? Function(int row, int col)? pill,
   PdfColor? Function(int row)? rowColor,
+  PdfColor? Function(int row, int col)? cellColor,
   List<String>? footer,
   int maxLines = 3,
 }) {
@@ -421,7 +428,7 @@ pw.Widget _table(
           verticalAlignment: pw.TableCellVerticalAlignment.middle,
           children: [
             for (var c = 0; c < cols.length; c++)
-              cell(rows[r][c], cols[c], color: rowColor?.call(r), tone: pill?.call(r, c)),
+              cell(rows[r][c], cols[c], color: cellColor?.call(r, c) ?? rowColor?.call(r), tone: pill?.call(r, c)),
           ],
         ),
       if (footer != null)
@@ -444,12 +451,14 @@ List<pw.Widget> _attendanceBox(ReportSnapshot s) {
       _Stat('Present', '${a.presentDays}', tone: _toneSuccess),
       _Stat('Absent', '${a.absentDays}', tone: a.absentDays > 0 ? _toneDanger : _toneDefault),
       _Stat('Late', '${a.lateDays} d', sub: fmtMinutes(a.lateMinutes), tone: a.lateDays > 0 ? _toneWarning : _toneDefault),
-      _Stat('Attendance', a.attendanceRate == null ? '—' : '${_fmtDays(a.attendanceRate!)}%', tone: _tonePrimary),
-      _Stat('Worked', fmtMinutes(a.workedMinutes)),
-      _Stat('Leave days', _fmtDays(a.leaveDays)),
+      _Stat('Attendance', a.attendanceRate == null ? '—' : '${_fmtPercent(a.attendanceRate!)}%',
+          sub: 'by absent & late', tone: _tonePrimary),
+      _Stat('Leave days', fmtDays(a.leaveDays),
+          sub: a.leaveHalfDays > 0 ? '${a.leaveFullDays} full · ${a.leaveHalfDays} half' : null),
       _Stat('Holidays', '${a.holidayDays}'),
-      _Stat('Early checkout', fmtMinutes(a.earlyCheckoutMinutes)),
-      _Stat('Overtime', fmtMinutes(a.overtimeMinutes)),
+      _Stat('Early check-in', a.earlyCheckinMinutes == null ? '—' : fmtMinutes(a.earlyCheckinMinutes!),
+          sub: 'before scheduled start', tone: (a.earlyCheckinMinutes ?? 0) > 0 ? _tonePrimary : _toneDefault),
+      _Stat('Early checkout', fmtMinutes(a.earlyCheckoutMinutes), sub: 'before scheduled end'),
       _Stat('No checkout', '${a.missingCheckoutDays}', tone: a.missingCheckoutDays > 0 ? _toneWarning : _toneDefault),
       _Stat('Corrections', '${a.corrections.length}'),
     ], 6)),
@@ -464,8 +473,8 @@ List<pw.Widget> _attendanceBox(ReportSnapshot s) {
             [
               l.type,
               l.from == l.to ? fmtDate(l.from) : '${_fmtShort(l.from)} – ${fmtDate(l.to)}',
-              _fmtDays(l.days),
-              _fmtDays(l.daysInRange),
+              fmtDays(l.days),
+              fmtDays(l.daysInRange),
               [l.reason, if (l.decisionReason != null) 'Admin: ${l.decisionReason}'].join(' — '),
             ],
         ],
@@ -505,15 +514,12 @@ List<pw.Widget> _leaveBox(ReportSnapshot s) {
     if (b != null)
       _boxBody(_statGrid([
         _Stat('Service', s.employee.serviceLabel, sub: '${b.completedYears} full year(s)'),
-        _Stat('Year grant', _fmtDays(b.currentYearGrant)),
-        _Stat('Carried in', _fmtDays(b.carriedIn)),
-        _Stat('Entitled', _fmtDays(b.entitledTotal)),
-        _Stat('Used', _fmtDays(b.used)),
-        _Stat('Pending', _fmtDays(b.pending), tone: b.pending > 0 ? _toneWarning : _toneDefault),
-        _Stat('Net available', _fmtDays(b.available), tone: _toneSuccess),
-        _Stat('Anniversary', b.nextAnniversary.length >= 10 ? _fmtShort(b.nextAnniversary) : '—',
-            sub: b.nextAnniversary.length >= 4 ? b.nextAnniversary.substring(0, 4) : null),
-      ], 8))
+        _Stat('Year grant', fmtDays(b.currentYearGrant)),
+        _Stat('Carried in', fmtDays(b.carriedIn)),
+        _Stat('Used', fmtDays(b.used)),
+        _Stat('Pending', fmtDays(b.pending), tone: b.pending > 0 ? _toneWarning : _toneDefault),
+        _Stat('Net available', fmtDays(b.available), tone: _toneSuccess),
+      ], 6))
     else
       _boxBody(_mutedLine('Annual leave balance is not available.')),
     _boxBody(_subheading('Leave taken by type',
@@ -529,7 +535,7 @@ List<pw.Widget> _leaveBox(ReportSnapshot s) {
           const _Col('Balance tracked', 1.4, align: pw.TextAlign.center),
         ],
         [
-          for (final t in lv.byType) [t.type, _fmtDays(t.takenInRange), _fmtDays(t.takenThisYear), t.tracksBalance ? 'Yes' : 'No'],
+          for (final t in lv.byType) [t.type, fmtDays(t.takenInRange), fmtDays(t.takenThisYear), t.tracksBalance ? 'Yes' : 'No'],
         ],
       ),
     _boxEnd(),
@@ -541,21 +547,11 @@ List<pw.Widget> _remarksBox(ReportSnapshot s) => [
       _boxBody(pw.Text(s.remarks ?? '', style: _st(7.8)), last: true),
     ];
 
-List<pw.Widget> _worksheet(ReportSnapshot s) {
-  final rows = s.worksheet;
-  var worked = 0, late = 0, ot = 0;
-  for (final r in rows) {
-    worked += r.workedMinutes;
-    late += r.lateMinutes;
-    ot += r.overtimeMinutes;
-  }
-  const legend = [('Present', _toneSuccess), ('Late', _toneWarning), ('Absent', _toneDanger), ('Leave', _tonePrimary), ('Holiday / Off', _toneNeutral)];
-  return [
-    pw.Padding(
+pw.Widget _sectionHeading(String title, [List<(String, _Tone)> legend = const []]) => pw.Padding(
       padding: const pw.EdgeInsets.only(bottom: 4),
       child: pw.Row(
         children: [
-          pw.Expanded(child: pw.Text('DAILY WORKSHEET', style: _st(8, bold: true, spacing: 0.6))),
+          pw.Expanded(child: pw.Text(title, style: _st(8, bold: true, spacing: 0.6))),
           for (final (label, tone) in legend) ...[
             pw.Container(width: 4.5, height: 4.5, decoration: pw.BoxDecoration(color: tone.fg, shape: pw.BoxShape.circle)),
             pw.SizedBox(width: 2.5),
@@ -564,44 +560,112 @@ List<pw.Widget> _worksheet(ReportSnapshot s) {
           ],
         ],
       ),
-    ),
-    _table(
-      const [
-        _Col('Date', 0, fixed: 46),
-        _Col('Day', 0, fixed: 25),
-        _Col('Status', 0, fixed: 52),
-        _Col('Schedule', 0, fixed: 55),
-        _Col('In', 0, fixed: 30),
-        _Col('Out', 0, fixed: 30),
-        _Col('Worked', 0, fixed: 38, align: pw.TextAlign.right),
-        _Col('Late', 0, fixed: 30, align: pw.TextAlign.right),
-        _Col('OT', 0, fixed: 30, align: pw.TextAlign.right),
-        _Col('Note', 1),
-      ],
-      [
-        for (final r in rows)
-          [
-            _fmtShort(r.date),
-            r.weekday,
-            r.state == 'LEAVE' && r.leaveFraction != null && r.leaveFraction! < 1
-                ? 'Leave ${_fmtDays(r.leaveFraction!)}'
-                : (_stateLabel[r.state] ?? r.state),
-            r.scheduledIn != null && r.scheduledOut != null ? '${r.scheduledIn}–${r.scheduledOut}' : '',
-            r.checkIn ?? '',
-            r.checkOut ?? (r.checkIn != null ? '—' : ''),
-            r.workedMinutes > 0 ? fmtMinutes(r.workedMinutes) : '',
-            r.lateMinutes > 0 ? '${r.lateMinutes}m' : '',
-            r.overtimeMinutes > 0 ? '${r.overtimeMinutes}m' : '',
-            [if (r.state == 'LEAVE' && r.leaveType != null) r.leaveType!, if (r.note != null) r.note!].join(' · '),
-          ],
-      ],
-      fontSize: 6.8,
-      boxed: false,
-      maxLines: 1,
-      pill: (r, c) => c == 2 && rows[r].state != 'OFF' ? _stateTone[rows[r].state] : null,
-      rowColor: (r) => rows[r].state == 'OFF' ? _subtle : null,
-      footer: ['Total', '', '', '', '', '', fmtMinutes(worked), late > 0 ? '${late}m' : '—', ot > 0 ? '${ot}m' : '—', ''],
-    ),
+    );
+
+/// Label shown in the description cell on days without a check-in.
+(String, _Tone)? _absenceLabel(WorksheetRow r) {
+  if (r.checkIn != null) return null;
+  if (r.state == 'ABSENT') return ('Absent', _toneDanger);
+  if (r.state == 'LEAVE') {
+    final half = r.leaveSession != null ? r.leaveSession != 'FULL' : (r.leaveFraction != null && r.leaveFraction! < 1);
+    final part = half ? ' (half day)' : '';
+    return ('${r.leaveType ?? 'Approved'} leave$part', _tonePrimary);
+  }
+  if (r.state == 'HOLIDAY') return ('Holiday', _toneNeutral);
+  return null;
+}
+
+/// Worksheet text; v1 snapshots had no description, so they fall back to the day note.
+String? _descriptionOf(ReportSnapshot s, WorksheetRow r) => s.version >= 2 ? r.description : (r.description ?? r.note);
+
+/// Date · Day · In · Out · Description. Weekends / off days without a check-in are left out.
+List<pw.Widget> _worksheet(ReportSnapshot s) {
+  final rows = s.worksheet.where((r) => !(r.state == 'OFF' && r.checkIn == null)).toList();
+  return [
+    _sectionHeading('DAILY WORKSHEET', const [('Absent', _toneDanger), ('Leave', _tonePrimary), ('Holiday', _toneNeutral)]),
+    if (rows.isEmpty)
+      _mutedLine('No working days in this period.')
+    else
+      _table(
+        const [
+          _Col('Date', 0, fixed: 50),
+          _Col('Day', 0, fixed: 28),
+          _Col('In', 0, fixed: 34),
+          _Col('Out', 0, fixed: 34),
+          _Col('Description', 1),
+        ],
+        [
+          for (final r in rows)
+            [
+              _fmtShort(r.date),
+              r.weekday,
+              r.checkIn ?? '',
+              r.checkOut ?? (r.checkIn != null ? '—' : ''),
+              _absenceLabel(r)?.$1 ?? _descriptionOf(s, r) ?? 'No worksheet submitted',
+            ],
+        ],
+        fontSize: 7,
+        boxed: false,
+        maxLines: 6,
+        pill: (i, c) => c == 4 ? _absenceLabel(rows[i])?.$2 : null,
+        cellColor: (i, c) => c == 4 && _absenceLabel(rows[i]) == null && _descriptionOf(s, rows[i]) == null ? _subtle : null,
+      ),
+  ];
+}
+
+/// Late arrivals, absences and missing checkouts listed day by day, at the end of the report.
+List<pw.Widget> _attendanceDetails(ReportSnapshot s) {
+  String sched(WorksheetRow r) => r.scheduledIn != null && r.scheduledOut != null ? '${r.scheduledIn}–${r.scheduledOut}' : '—';
+  final late = s.worksheet.where((r) => r.lateMinutes > 0).toList();
+  final absent = s.worksheet.where((r) => r.state == 'ABSENT').toList();
+  final noCheckout = s.worksheet.where((r) => r.state == 'MISSING_CHECKOUT' || r.state == 'OPEN').toList();
+  return [
+    _sectionHeading('ATTENDANCE DETAILS'),
+    _subheading('Late arrivals',
+        right: late.isEmpty ? null : '${late.length} day(s) · ${fmtMinutes(s.attendance.lateMinutes)} total'),
+    if (late.isEmpty)
+      _mutedLine('None in this period.')
+    else
+      _table(
+        const [
+          _Col('Date', 0, fixed: 62),
+          _Col('Day', 0, fixed: 28),
+          _Col('Scheduled', 0, fixed: 62),
+          _Col('Check-in', 0, fixed: 45),
+          _Col('Late', 0, fixed: 40, align: pw.TextAlign.right),
+          _Col('Reason', 1),
+        ],
+        [
+          for (final r in late)
+            [fmtDate(r.date), r.weekday, sched(r), r.checkIn ?? '—', fmtMinutes(r.lateMinutes), r.lateReason ?? r.note ?? '—'],
+        ],
+        boxed: false,
+        cellColor: (i, c) => c == 4 ? _toneWarning.fg : null,
+      ),
+    _subheading('Absences', right: absent.isEmpty ? null : '${absent.length} day(s)'),
+    if (absent.isEmpty)
+      _mutedLine('None in this period.')
+    else
+      _table(
+        const [_Col('Date', 0, fixed: 62), _Col('Day', 0, fixed: 28), _Col('Scheduled', 0, fixed: 62), _Col('Note', 1)],
+        [
+          for (final r in absent) [fmtDate(r.date), r.weekday, sched(r), 'Not checked in, no approved leave'],
+        ],
+        boxed: false,
+        cellColor: (i, c) => c == 3 ? _toneDanger.fg : null,
+      ),
+    _subheading('No checkout', right: noCheckout.isEmpty ? null : '${noCheckout.length} day(s)'),
+    if (noCheckout.isEmpty)
+      _mutedLine('None in this period.')
+    else
+      _table(
+        const [_Col('Date', 0, fixed: 62), _Col('Day', 0, fixed: 28), _Col('Check-in', 0, fixed: 45), _Col('Note', 1)],
+        [
+          for (final r in noCheckout)
+            [fmtDate(r.date), r.weekday, r.checkIn ?? '—', r.state == 'OPEN' ? 'Still checked in' : 'Checkout not recorded'],
+        ],
+        boxed: false,
+      ),
   ];
 }
 
@@ -623,7 +687,6 @@ pw.Widget _signatures(ReportSnapshot s) {
                   ],
                 ),
               ),
-              pw.Text('Signature / date', style: _st(6.5, color: _subtle)),
             ],
           ),
         ),
@@ -631,7 +694,7 @@ pw.Widget _signatures(ReportSnapshot s) {
   return pw.Padding(
     padding: const pw.EdgeInsets.only(top: 28),
     child: pw.Row(children: [
-      sig('Prepared by', s.createdByName),
+      sig('Prepared by', reportPreparer),
       pw.SizedBox(width: 28),
       sig('Employee acknowledgement', '${s.employee.firstName} ${s.employee.lastName}'),
     ]),

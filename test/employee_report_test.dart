@@ -31,6 +31,12 @@ Map<String, dynamic> _fixture({int days = 45}) {
       'overtimeMinutes': present && i % 5 == 0 ? 11 : 0,
       'leaveType': state == 'LEAVE' ? 'Annual' : null,
       'leaveFraction': state == 'LEAVE' ? 1 : null,
+      'description': present && i % 3 != 2
+          ? (i.isEven
+              ? '- Preparing IQA plans for upcoming inspections. - Collecting the Barista students portfolios and checking assessment evidence against the unit standards before the external verifier visit.'
+              : 'Weekly sync with the operations team; updated the attendance dashboard.')
+          : null,
+      'lateReason': state == 'LATE' ? 'Heavy traffic on the ring road near Bole' : null,
       'note': state == 'LATE' ? 'Heavy traffic on the ring road near Bole, delayed by an accident' : null,
     });
   }
@@ -44,7 +50,7 @@ Map<String, dynamic> _fixture({int days = 45}) {
     'createdAt': '2026-11-30T09:00:00.000Z',
     'createdBy': {'name': 'Selam Admin'},
     'snapshot': {
-      'version': 1,
+      'version': 3,
       'generatedAt': '2026-11-30T09:00:00.000Z',
       'period': {'from': rows.first['date'], 'to': rows.last['date'], 'days': days},
       'organization': {'name': 'Jibbl Technologies'},
@@ -74,12 +80,16 @@ Map<String, dynamic> _fixture({int days = 45}) {
         'absentDays': 2,
         'lateDays': 3,
         'holidayDays': 0,
-        'leaveDays': 2,
+        'leaveDays': 9,
+        'leaveFullDays': 8,
+        'leaveHalfDays': 2,
+        'earlyCheckinMinutes': 1897,
         'missingCheckoutDays': 0,
         'lateMinutes': 96,
         'earlyCheckoutMinutes': 0,
         'overtimeMinutes': 99,
         'workedMinutes': 14993,
+        'dayMinutes': 540,
         'attendanceRate': 93.55,
         'approvedLeaves': [
           {'type': 'Annual', 'from': '2026-09-15', 'to': '2026-09-15', 'days': 1, 'daysInRange': 1, 'reason': 'Family event', 'decisionReason': null},
@@ -120,7 +130,20 @@ void main() {
     expect(d.snapshot.employee.fullName, 'Hanna Girma Tesfaye');
     expect(d.snapshot.worksheet, hasLength(45));
     expect(d.snapshot.leave.annual?.available, 17);
-    expect(employeeReportFilename(d), 'RPT-000042_Hanna_Tesfaye_2026-09-07_2026-10-21.pdf');
+    expect(d.snapshot.version, 3);
+    expect(d.snapshot.attendance.leaveHalfDays, 2);
+    expect(d.snapshot.attendance.earlyCheckinMinutes, 1897);
+    expect(d.snapshot.attendance.dayMinutes, 540);
+    expect(employeeReportFilename(d), 'Hanna_Girma_Tesfaye_2026-09-07_to_2026-10-21_report.pdf');
+  });
+
+
+  test('shows leave values in whole or half days', () {
+    expect(fmtDays(11.84), '12');
+    expect(fmtDays(4.16), '4');
+    expect(fmtDays(20.16), '20');
+    expect(fmtDays(8.34), '8.5');
+    expect(fmtDays(9), '9');
   });
 
   test('builds a multi-page PDF', () async {

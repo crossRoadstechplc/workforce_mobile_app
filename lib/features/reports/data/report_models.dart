@@ -65,6 +65,7 @@ class EmployeeReportDetail {
 
 class ReportSnapshot {
   const ReportSnapshot({
+    required this.version,
     required this.generatedAt,
     required this.from,
     required this.to,
@@ -78,6 +79,8 @@ class ReportSnapshot {
     required this.worksheet,
   });
 
+  /// 1 = original layout data; 2 adds worksheet descriptions and the work-day unit.
+  final int version;
   final String generatedAt;
   final String from;
   final String to;
@@ -93,6 +96,7 @@ class ReportSnapshot {
   factory ReportSnapshot.fromJson(Map<String, dynamic> j) {
     final period = _m(j['period']);
     return ReportSnapshot(
+      version: j['version'] is num ? (j['version'] as num).toInt() : 1,
       generatedAt: (j['generatedAt'] as String?) ?? '',
       from: (period['from'] as String?) ?? '',
       to: (period['to'] as String?) ?? '',
@@ -184,11 +188,15 @@ class ReportAttendance {
     required this.lateDays,
     required this.holidayDays,
     required this.leaveDays,
+    required this.leaveFullDays,
+    required this.leaveHalfDays,
+    required this.earlyCheckinMinutes,
     required this.missingCheckoutDays,
     required this.lateMinutes,
     required this.earlyCheckoutMinutes,
     required this.overtimeMinutes,
     required this.workedMinutes,
+    required this.dayMinutes,
     required this.attendanceRate,
     required this.approvedLeaves,
     required this.corrections,
@@ -199,12 +207,21 @@ class ReportAttendance {
   final int absentDays;
   final int lateDays;
   final int holidayDays;
+  /// v3: FULL = 1, half session = 0.5. Older snapshots stored schedule-weighted fractions.
   final double leaveDays;
+  final int leaveFullDays;
+  final int leaveHalfDays;
+
+  /// v3: minutes checked in before the scheduled start; null for older snapshots.
+  final int? earlyCheckinMinutes;
   final int missingCheckoutDays;
   final int lateMinutes;
   final int earlyCheckoutMinutes;
   final int overtimeMinutes;
   final int workedMinutes;
+
+  /// Full scheduled working day in minutes (unit for "Worked"); 480 for v1 snapshots.
+  final int dayMinutes;
   final double? attendanceRate;
   final List<ApprovedLeave> approvedLeaves;
   final List<ReportCorrection> corrections;
@@ -216,11 +233,15 @@ class ReportAttendance {
         lateDays: _i(j['lateDays']),
         holidayDays: _i(j['holidayDays']),
         leaveDays: _d(j['leaveDays']),
+        leaveFullDays: _i(j['leaveFullDays']),
+        leaveHalfDays: _i(j['leaveHalfDays']),
+        earlyCheckinMinutes: j['earlyCheckinMinutes'] is num ? (j['earlyCheckinMinutes'] as num).toInt() : null,
         missingCheckoutDays: _i(j['missingCheckoutDays']),
         lateMinutes: _i(j['lateMinutes']),
         earlyCheckoutMinutes: _i(j['earlyCheckoutMinutes']),
         overtimeMinutes: _i(j['overtimeMinutes']),
         workedMinutes: _i(j['workedMinutes']),
+        dayMinutes: j['dayMinutes'] is num && (j['dayMinutes'] as num) > 0 ? (j['dayMinutes'] as num).toInt() : 480,
         attendanceRate: _dn(j['attendanceRate']),
         approvedLeaves: _l(j['approvedLeaves']).map(ApprovedLeave.fromJson).toList(),
         corrections: _l(j['corrections']).map(ReportCorrection.fromJson).toList(),
@@ -362,6 +383,9 @@ class WorksheetRow {
     required this.overtimeMinutes,
     this.leaveType,
     this.leaveFraction,
+    this.leaveSession,
+    this.description,
+    this.lateReason,
     this.note,
   });
 
@@ -377,6 +401,11 @@ class WorksheetRow {
   final int overtimeMinutes;
   final String? leaveType;
   final double? leaveFraction;
+
+  /// v3: FULL / MORNING / AFTERNOON on leave days.
+  final String? leaveSession;
+  final String? description;
+  final String? lateReason;
   final String? note;
 
   factory WorksheetRow.fromJson(Map<String, dynamic> j) => WorksheetRow(
@@ -392,6 +421,9 @@ class WorksheetRow {
         overtimeMinutes: _i(j['overtimeMinutes']),
         leaveType: _s(j['leaveType']),
         leaveFraction: _dn(j['leaveFraction']),
+        leaveSession: _s(j['leaveSession']),
+        description: _s(j['description']),
+        lateReason: _s(j['lateReason']),
         note: _s(j['note']),
       );
 }
