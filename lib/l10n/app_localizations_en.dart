@@ -26,6 +26,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navLeave => 'Leave';
 
   @override
+  String get navCompanyAssets => 'Company assets';
+
+  @override
   String get navProfile => 'Profile';
 
   @override
@@ -1213,5 +1216,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String appVersionLabel(String version) {
     return 'Work-Force v$version';
+  }
+
+  @override
+  String get navReports => 'My reports';
+
+  @override
+  String get reportsEmpty =>
+      'No reports yet. Reports your admin sends you will appear here.';
+
+  @override
+  String get reportNew => 'New';
+
+  @override
+  String get reportPrint => 'Print';
+
+  @override
+  String get reportDownload => 'Download';
+
+  @override
+  String get reportPdfFailed => 'Could not prepare the PDF.';
+
+  @override
+  String reportFrom(String name) {
+    return 'From $name';
   }
 }

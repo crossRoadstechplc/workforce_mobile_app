@@ -35,6 +35,8 @@ dependencies:
   flutter_local_notifications: ^20.1.0
   url_launcher: ^6.3.2
   app_links: ^6.4.1
+  pdf: ^3.12.0
+  printing: ^5.14.3
 
 dev_dependencies:
   flutter_test:
@@ -49,3 +51,6 @@ flutter:
   generate: true
   assets:
     - lib/logo.png
+    - assets/brand/report-logo.png
+    - assets/fonts/report/Roboto-Regular.ttf
+    - assets/fonts/report/Roboto-Bold.ttf

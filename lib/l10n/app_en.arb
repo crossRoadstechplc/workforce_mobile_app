@@ -10,6 +10,7 @@
   "navTimeClock": "Time Clock",
   "navHistory": "History",
   "navLeave": "Leave",
+  "navCompanyAssets": "Company assets",
   "navProfile": "Profile",
   "navSettings": "Settings",
   "navMeetings": "Meetings",
@@ -563,5 +564,15 @@
     "placeholders": {
       "version": { "type": "String" }
     }
+  },
+  "navReports": "My reports",
+  "reportsEmpty": "No reports yet. Reports your admin sends you will appear here.",
+  "reportNew": "New",
+  "reportPrint": "Print",
+  "reportDownload": "Download",
+  "reportPdfFailed": "Could not prepare the PDF.",
+  "reportFrom": "From {name}",
+  "@reportFrom": {
+    "placeholders": { "name": { "type": "String" } }
   }
 }

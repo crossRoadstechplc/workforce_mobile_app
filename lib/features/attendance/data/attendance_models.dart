@@ -38,6 +38,7 @@ class OfficeContext {
     this.timezone,
     this.photoRequired = false,
     this.desktopSkipLocationEnabled = true,
+    this.iosSkipLocationEnabled = false,
     this.scheduledWorkMinutes = 0,
     this.reason,
     this.message,
@@ -54,11 +55,17 @@ class OfficeContext {
   final String? timezone;
   final bool photoRequired;
   final bool desktopSkipLocationEnabled;
+  final bool iosSkipLocationEnabled;
   final int scheduledWorkMinutes;
   final String? reason;
   final String? message;
 
-  bool get locationRequired => isMobileAttendanceChannel || !desktopSkipLocationEnabled;
+  /// Mirrors the API rule: iOS follows the admin's iOS toggle, other phones always
+  /// need GPS, and desktops follow the desktop toggle.
+  bool get locationRequired {
+    if (isIosAttendanceDevice && iosSkipLocationEnabled) return false;
+    return isMobileAttendanceChannel || !desktopSkipLocationEnabled;
+  }
 
   factory OfficeContext.fromJson(Map<String, dynamic> json) {
     final assigned = json['assigned'] as bool? ?? true;
@@ -69,6 +76,7 @@ class OfficeContext {
         message: json['message'] as String? ?? 'Work assignment is not complete yet.',
         photoRequired: json['photoRequired'] as bool? ?? false,
         desktopSkipLocationEnabled: json['desktopSkipLocationEnabled'] as bool? ?? true,
+        iosSkipLocationEnabled: json['iosSkipLocationEnabled'] as bool? ?? false,
         scheduledWorkMinutes: 0,
       );
     }
@@ -84,6 +92,7 @@ class OfficeContext {
       timezone: json['timezone'] as String? ?? 'UTC',
       photoRequired: json['photoRequired'] as bool? ?? false,
       desktopSkipLocationEnabled: json['desktopSkipLocationEnabled'] as bool? ?? true,
+      iosSkipLocationEnabled: json['iosSkipLocationEnabled'] as bool? ?? false,
       scheduledWorkMinutes: (json['scheduledWorkMinutes'] as num?)?.toInt() ?? 0,
     );
   }

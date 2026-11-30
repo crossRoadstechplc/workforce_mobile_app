@@ -61,7 +61,7 @@ class NotificationsPage extends ConsumerWidget {
                         );
                         return;
                       }
-                      if (route.startsWith('/evaluations/') || route.startsWith('/chat/')) {
+                      if (route.startsWith('/evaluations/') || route.startsWith('/chat/') || route.startsWith('/reports/')) {
                         context.push(route);
                       } else {
                         context.go(route);
@@ -153,7 +153,9 @@ class _Tile extends StatelessWidget {
   }
 }
 
-IconData _icon(String type) => type.contains('CHAT')
+IconData _icon(String type) => type.startsWith('EMPLOYEE_REPORT')
+    ? Icons.picture_as_pdf_outlined
+    : type.contains('CHAT')
     ? Icons.forum_outlined
     : type.contains('EVALUATION')
     ? Icons.assignment_outlined

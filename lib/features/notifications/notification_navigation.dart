@@ -5,6 +5,11 @@ String? notificationRoute(AppNotification item) {
   final type = item.type.toUpperCase();
   final entity = item.relatedEntityType;
 
+  // Before the evaluation checks: report types must not open the evaluation screen.
+  if (entity == 'EmployeeReport' || type.startsWith('EMPLOYEE_REPORT')) {
+    return item.relatedEntityId != null ? '/reports/${item.relatedEntityId}' : '/reports';
+  }
+
   if (entity == 'Evaluation' && item.relatedEntityId != null) {
     return '/evaluations/${item.relatedEntityId}';
   }
@@ -20,6 +25,10 @@ String? notificationRoute(AppNotification item) {
 
   if (entity == 'LeaveRequest' || type.startsWith('LEAVE_')) {
     return '/leave';
+  }
+
+  if (entity == 'CompanyAsset' || type.startsWith('COMPANY_ASSET_')) {
+    return '/assets';
   }
 
   if (type == 'HOLIDAY_ANNOUNCED' || entity == 'OrganizationHoliday') {

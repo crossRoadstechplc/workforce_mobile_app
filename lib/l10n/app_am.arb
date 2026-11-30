@@ -5,6 +5,7 @@
   "navTimeClock": "የጊዜ ሰዓት",
   "navHistory": "ታሪክ",
   "navLeave": "ፍቃድ",
+  "navCompanyAssets": "የድርጅት ንብረት",
   "navProfile": "መገለጫ",
   "navSettings": "ቅንብሮች",
   "navMeetings": "ስብሰባዎች",
@@ -372,5 +373,12 @@
   "updateOpenFailed": "የማውረጃ ገጹን መክፈት አልተቻለም።",
   "currentVersion": "የአሁኑ ስሪት: {version}",
   "latestVersion": "አዲሱ ስሪት: {version}",
-  "appVersionLabel": "Work-Force v{version}"
+  "appVersionLabel": "Work-Force v{version}",
+  "navReports": "የእኔ ሪፖርቶች",
+  "reportsEmpty": "እስካሁን ምንም ሪፖርት የለም። አስተዳዳሪዎ የሚልክልዎ ሪፖርቶች እዚህ ይታያሉ።",
+  "reportNew": "አዲስ",
+  "reportPrint": "አትም",
+  "reportDownload": "አውርድ",
+  "reportPdfFailed": "PDF ማዘጋጀት አልተቻለም።",
+  "reportFrom": "ከ{name}"
 }

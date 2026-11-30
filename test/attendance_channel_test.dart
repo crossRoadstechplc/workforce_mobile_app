@@ -14,4 +14,11 @@ void main() {
     expect(attendanceClientChannelFor(TargetPlatform.macOS), attendanceChannelDesktop);
     expect(attendanceClientChannelFor(TargetPlatform.fuchsia), attendanceChannelDesktop);
   });
+
+  test('device platform separates iOS from other phones', () {
+    expect(attendanceDevicePlatformFor(TargetPlatform.iOS), devicePlatformIos);
+    expect(attendanceDevicePlatformFor(TargetPlatform.android), devicePlatformAndroid);
+    expect(attendanceDevicePlatformFor(TargetPlatform.macOS), devicePlatformOther);
+    expect(attendanceDevicePlatformFor(TargetPlatform.windows), devicePlatformOther);
+  });
 }

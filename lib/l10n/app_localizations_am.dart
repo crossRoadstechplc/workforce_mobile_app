@@ -26,6 +26,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get navLeave => 'ፍቃድ';
 
   @override
+  String get navCompanyAssets => 'የድርጅት ንብረት';
+
+  @override
   String get navProfile => 'መገለጫ';
 
   @override
@@ -1193,5 +1196,29 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String appVersionLabel(String version) {
     return 'Work-Force v$version';
+  }
+
+  @override
+  String get navReports => 'የእኔ ሪፖርቶች';
+
+  @override
+  String get reportsEmpty =>
+      'እስካሁን ምንም ሪፖርት የለም። አስተዳዳሪዎ የሚልክልዎ ሪፖርቶች እዚህ ይታያሉ።';
+
+  @override
+  String get reportNew => 'አዲስ';
+
+  @override
+  String get reportPrint => 'አትም';
+
+  @override
+  String get reportDownload => 'አውርድ';
+
+  @override
+  String get reportPdfFailed => 'PDF ማዘጋጀት አልተቻለም።';
+
+  @override
+  String reportFrom(String name) {
+    return 'ከ$name';
   }
 }

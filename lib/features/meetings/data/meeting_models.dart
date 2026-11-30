@@ -58,6 +58,7 @@ class MeetingBooking {
     required this.roomName,
     required this.officeName,
     this.notes,
+    this.bookedVia,
   });
 
   final String id;
@@ -68,6 +69,9 @@ class MeetingBooking {
   final String roomName;
   final String officeName;
   final String? notes;
+
+  /// Name of the external app that booked this meeting for the employee (source API), else null.
+  final String? bookedVia;
 
   bool get canCancel => status == 'BOOKED' && startsAt.isAfter(DateTime.now());
 
@@ -83,6 +87,9 @@ class MeetingBooking {
       roomName: room?['name']?.toString() ?? 'Room',
       officeName: office?['name']?.toString() ?? '',
       notes: json['notes']?.toString(),
+      bookedVia: json['source'] == 'API'
+          ? ((json['integration'] as Map<String, dynamic>?)?['name']?.toString() ?? 'API')
+          : null,
     );
   }
 }

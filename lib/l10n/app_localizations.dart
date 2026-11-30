@@ -128,6 +128,12 @@ abstract class AppLocalizations {
   /// **'Leave'**
   String get navLeave;
 
+  /// No description provided for @navCompanyAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Company assets'**
+  String get navCompanyAssets;
+
   /// No description provided for @navProfile.
   ///
   /// In en, this message translates to:
@@ -2239,6 +2245,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Work-Force v{version}'**
   String appVersionLabel(String version);
+
+  /// No description provided for @navReports.
+  ///
+  /// In en, this message translates to:
+  /// **'My reports'**
+  String get navReports;
+
+  /// No description provided for @reportsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports yet. Reports your admin sends you will appear here.'**
+  String get reportsEmpty;
+
+  /// No description provided for @reportNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get reportNew;
+
+  /// No description provided for @reportPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get reportPrint;
+
+  /// No description provided for @reportDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get reportDownload;
+
+  /// No description provided for @reportPdfFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not prepare the PDF.'**
+  String get reportPdfFailed;
+
+  /// No description provided for @reportFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String reportFrom(String name);
 }
 
 class _AppLocalizationsDelegate

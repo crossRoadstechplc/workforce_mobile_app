@@ -50,6 +50,7 @@ class AttendanceRepository {
         ApiEndpoints.checkInPreview,
         data: {
           'clientChannel': attendanceClientChannel(),
+          'devicePlatform': attendanceDevicePlatform(),
           if (location != null) ...location.toJson(),
         },
       );
@@ -71,6 +72,7 @@ class AttendanceRepository {
         ApiEndpoints.checkIn,
         data: {
           'clientChannel': attendanceClientChannel(),
+          'devicePlatform': attendanceDevicePlatform(),
           if (location != null) ...location.toJson(),
           'idempotencyKey': idempotencyKey,
           if (lateReasonType != null) 'lateReasonType': lateReasonType,
@@ -96,6 +98,7 @@ class AttendanceRepository {
         ApiEndpoints.checkOut,
         data: {
           'clientChannel': attendanceClientChannel(),
+          'devicePlatform': attendanceDevicePlatform(),
           if (location != null) ...location.toJson(),
           'idempotencyKey': idempotencyKey,
           if (trimmed != null && trimmed.isNotEmpty) 'workDescription': trimmed,

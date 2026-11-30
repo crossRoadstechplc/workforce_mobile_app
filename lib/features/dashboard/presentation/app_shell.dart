@@ -37,9 +37,11 @@ class _AppShellState extends ConsumerState<AppShell> {
     final l10n = context.l10n;
     if (location.startsWith('/history')) return l10n.navHistory;
     if (location.startsWith('/leave')) return l10n.navLeave;
+    if (location.startsWith('/assets')) return l10n.navCompanyAssets;
     if (location.startsWith('/meetings')) return l10n.navMeetings;
     if (location.startsWith('/chat')) return l10n.navChat;
     if (location.startsWith('/evaluations')) return l10n.navPerformance;
+    if (location.startsWith('/reports')) return l10n.navReports;
     if (location.startsWith('/profile')) return l10n.navProfile;
     if (location.startsWith('/settings')) return l10n.navSettings;
     if (location.startsWith('/notifications')) return l10n.navNotifications;

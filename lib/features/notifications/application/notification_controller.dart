@@ -15,6 +15,7 @@ import '../../auth/application/session_controller.dart';
 import '../../history/application/history_controller.dart';
 import '../../leave/application/leave_controller.dart';
 import '../../evaluation/application/evaluation_controller.dart';
+import '../../reports/application/report_controller.dart';
 import '../../meetings/application/meeting_controller.dart';
 import '../../profile/application/profile_controller.dart';
 import '../../chat/application/chat_controller.dart';
@@ -137,6 +138,10 @@ class RealtimeCoordinator extends Notifier<bool> {
       _queue(_InvalidateTarget.evaluations);
       return;
     }
+    if (name.startsWith('report.')) {
+      _queue(_InvalidateTarget.reports);
+      return;
+    }
     if (name.startsWith('meeting.')) {
       _queue(_InvalidateTarget.meetings);
       return;
@@ -182,6 +187,9 @@ class RealtimeCoordinator extends Notifier<bool> {
     }
     if (batch.contains(_InvalidateTarget.evaluations)) {
       ref.invalidate(evaluationListControllerProvider);
+    }
+    if (batch.contains(_InvalidateTarget.reports)) {
+      ref.invalidate(reportListControllerProvider);
     }
     if (batch.contains(_InvalidateTarget.meetings)) {
       ref.invalidate(meetingControllerProvider);
@@ -332,6 +340,7 @@ enum _InvalidateTarget {
   history,
   leave,
   evaluations,
+  reports,
   meetings,
   notifications,
   chat,

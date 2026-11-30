@@ -30,9 +30,13 @@ class ApiEndpoints {
   static const leaveSummary = '/leave-requests/summary';
   static const leaveBalance = '/leave-requests/balance';
 
+  static const companyAssets = '/company-assets/me';
+
   static const myHolidays = '/holidays/me';
 
   static const evaluations = '/evaluations';
+
+  static const employeeReports = '/employee-reports';
 
   static const meetingRooms = '/meetings/rooms';
   static const meetingBookings = '/meetings/bookings';

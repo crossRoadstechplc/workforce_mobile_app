@@ -134,6 +134,17 @@ class _Card extends StatelessWidget {
           const SizedBox(height: 6),
           Text('${item.roomName} · ${item.officeName}'),
           Text('${fmt.format(item.startsAt)} – ${DateFormat.jm().format(item.endsAt)}'),
+          if (item.bookedVia != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Row(
+                children: [
+                  Icon(Icons.link, size: 14, color: Theme.of(context).hintColor),
+                  const SizedBox(width: 4),
+                  Flexible(child: Text(item.bookedVia!, style: Theme.of(context).textTheme.bodySmall)),
+                ],
+              ),
+            ),
           if (onCancel != null)
             Align(
               alignment: Alignment.centerRight,

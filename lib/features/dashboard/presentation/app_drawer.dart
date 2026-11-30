@@ -7,7 +7,9 @@ import '../../../core/localization/l10n_extensions.dart';
 import '../../app_update/application/app_update_controller.dart';
 import '../../auth/application/session_controller.dart';
 import '../../evaluation/application/evaluation_controller.dart';
+import '../../reports/application/report_controller.dart';
 import '../../leave/application/leave_controller.dart';
+import '../../company_assets/application/company_asset_controller.dart';
 import '../../notifications/application/notification_controller.dart';
 import '../../chat/application/chat_controller.dart';
 import '../../task_operations/application/task_operations_launcher.dart';
@@ -149,6 +151,8 @@ class _SidebarBody extends ConsumerWidget {
     final leaveState = ref.watch(leaveControllerProvider).value;
     final leaveBadge = (leaveState?.summary.pendingRequests ?? 0) +
         (leaveState?.corrections.where((c) => c.status == 'PENDING').length ?? 0);
+    final assetBadge = ref.watch(companyAssetControllerProvider).value?.pendingCount ?? 0;
+    final reportBadge = ref.watch(reportListControllerProvider).value?.unviewedCount ?? 0;
 
     return Column(
       children: [
@@ -179,6 +183,14 @@ class _SidebarBody extends ConsumerWidget {
                 selected: location.startsWith('/leave'),
                 badge: leaveBadge,
                 onTap: () => _go(context, '/leave'),
+              ),
+              _NavTile(
+                palette: palette,
+                icon: Icons.inventory_2_outlined,
+                label: l10n.navCompanyAssets,
+                selected: location.startsWith('/assets'),
+                badge: assetBadge,
+                onTap: () => _go(context, '/assets'),
               ),
               const SizedBox(height: 16),
               _SectionLabel(l10n.drawerSectionWorkplace, palette: palette),
@@ -223,6 +235,14 @@ class _SidebarBody extends ConsumerWidget {
                 selected: location.startsWith('/evaluations'),
                 badge: dueCount,
                 onTap: () => _go(context, '/evaluations'),
+              ),
+              _NavTile(
+                palette: palette,
+                icon: Icons.description_outlined,
+                label: l10n.navReports,
+                selected: location.startsWith('/reports'),
+                badge: reportBadge,
+                onTap: () => _go(context, '/reports'),
               ),
               const SizedBox(height: 16),
               _SectionLabel(l10n.drawerSectionAccount, palette: palette),
