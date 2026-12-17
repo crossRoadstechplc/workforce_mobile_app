@@ -2977,6 +2977,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type your first task in the list above. New line adds the next one, Sub-task moves it one level in (up to three levels).'**
   String get tasksComposerEmptyBody;
+
+  /// No description provided for @tabToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tabToday;
+
+  /// No description provided for @tabWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get tabWeek;
+
+  /// No description provided for @tabTimeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Time off'**
+  String get tabTimeOff;
+
+  /// No description provided for @tabInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get tabInbox;
+
+  /// No description provided for @tabMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get tabMe;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
 }
 
 class _AppLocalizationsDelegate

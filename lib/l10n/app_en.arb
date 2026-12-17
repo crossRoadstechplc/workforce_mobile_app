@@ -732,5 +732,11 @@
       }
     }
   },
-  "tasksComposerEmptyBody": "Type your first task in the list above. New line adds the next one, Sub-task moves it one level in (up to three levels)."
+  "tasksComposerEmptyBody": "Type your first task in the list above. New line adds the next one, Sub-task moves it one level in (up to three levels).",
+  "tabToday": "Today",
+  "tabWeek": "Week",
+  "tabTimeOff": "Time off",
+  "tabInbox": "Inbox",
+  "tabMe": "Me",
+  "more": "More"
 }

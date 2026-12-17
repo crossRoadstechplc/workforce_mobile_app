@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/theme/app_theme_extension.dart';
+import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_error_view.dart';
 import '../../../core/widgets/responsive_content.dart';
@@ -328,6 +329,47 @@ String _correctionStatusLabel(AppLocalizations l10n, String status) => switch (s
       _ => status,
     };
 
+/// The year's leave drawn as day tiles: used (filled), pending (amber), still
+/// available (outlined). Decorative only; the numbers are spelled out below it.
+class _DayTiles extends StatelessWidget {
+  const _DayTiles({required this.balance});
+  final AnnualLeaveBalance balance;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.appColors;
+    // One tile per day: used, then pending, then still available — so the
+    // free tiles always match the "days available" figure above.
+    final available = balance.available.ceil().clamp(0, 40);
+    final used = balance.used.round().clamp(0, 40 - available);
+    final pending = balance.pending.round().clamp(0, 40 - available - used);
+    final total = used + pending + available;
+    if (total <= 0) return const SizedBox.shrink();
+    return ExcludeSemantics(
+      child: Wrap(
+        spacing: 5,
+        runSpacing: 5,
+        children: [
+          for (var i = 0; i < total; i++)
+            Container(
+              width: 18,
+              height: 18,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(5),
+                color: i < used
+                    ? colors.textPrimary
+                    : i < used + pending
+                        ? colors.warning
+                        : colors.surface,
+                border: i < used + pending ? null : Border.all(color: colors.primary, width: 1.6),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 class _BalanceCard extends StatelessWidget {
   const _BalanceCard({required this.balance});
   final AnnualLeaveBalance balance;
@@ -347,9 +389,11 @@ class _BalanceCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             formatLeaveDays(balance.available),
-            style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800, height: 1.1),
+            style: AppType.mono(size: 44, color: colors.textPrimary),
           ),
           Text(l10n.annualLeaveDaysAvailable, style: TextStyle(color: colors.textSecondary)),
+          const SizedBox(height: 14),
+          _DayTiles(balance: balance),
           const SizedBox(height: 14),
           Wrap(
             spacing: 8,

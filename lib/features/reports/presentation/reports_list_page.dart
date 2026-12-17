@@ -117,7 +117,7 @@ class _ReportCard extends StatelessWidget {
                     ),
                     Text(
                       DateFormat.yMMMd(locale).add_jm().format(item.createdAt),
-                      style: TextStyle(color: colors.muted, fontSize: 12),
+                      style: TextStyle(color: colors.textSecondary, fontSize: 12),
                     ),
                     if (item.remarks != null) ...[
                       const SizedBox(height: 6),

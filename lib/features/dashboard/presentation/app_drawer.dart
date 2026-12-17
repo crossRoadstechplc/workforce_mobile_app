@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/config/app_config.dart';
 import '../../../core/localization/l10n_extensions.dart';
+import '../../../core/theme/app_typography.dart';
 import '../../app_update/application/app_update_controller.dart';
 import '../../auth/application/session_controller.dart';
 import '../../evaluation/application/evaluation_controller.dart';
@@ -404,15 +405,18 @@ class _SidebarHeader extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(8),
+                    width: 40,
+                    height: 40,
+                    padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: palette.active,
-                      borderRadius: BorderRadius.circular(8),
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: palette.border),
                     ),
-                    child: Icon(
-                      Icons.verified_user_outlined,
-                      size: 16,
-                      color: palette.activeFg,
+                    child: Image.asset(
+                      'lib/logo.png',
+                      fit: BoxFit.contain,
+                      filterQuality: FilterQuality.high,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -424,11 +428,7 @@ class _SidebarHeader extends StatelessWidget {
                           'Work-Force',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: palette.title,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                          ),
+                          style: AppType.display(context, size: 18, color: palette.title),
                         ),
                         const SizedBox(height: 2),
                         Text(
@@ -530,16 +530,16 @@ class _NavTile extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 2),
       child: Material(
         color: bg,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(14),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(14),
           hoverColor: selected ? palette.active.withValues(alpha: 0.85) : palette.hover,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             child: Row(
               children: [
-                Icon(icon, size: 18, color: iconColor),
+                Icon(icon, size: 20, color: iconColor),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(

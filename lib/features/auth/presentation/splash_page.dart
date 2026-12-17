@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/theme/app_theme_extension.dart';
+import '../../../core/theme/app_typography.dart';
 import 'widgets/animated_splash_clock.dart';
 import 'widgets/splash_background.dart';
 import 'widgets/timesheet_flow_strip.dart';
@@ -99,12 +100,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                           const SizedBox(height: 28),
                           Text(
                             l10n.appTitle,
-                            style: TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -0.5,
-                              color: colors.textPrimary,
-                            ),
+                            style: AppType.display(context, size: 34, color: colors.textPrimary),
                           ),
                           const SizedBox(height: 10),
                           Text(

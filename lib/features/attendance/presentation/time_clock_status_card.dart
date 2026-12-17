@@ -5,8 +5,10 @@ import 'package:intl/intl.dart';
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/location/location_service.dart';
 import '../../../core/theme/app_theme_extension.dart';
+import '../../../core/theme/app_typography.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/attendance_models.dart';
+import 'progress_ring.dart';
 
 class TimeClockStatusCard extends StatelessWidget {
   const TimeClockStatusCard({
@@ -50,11 +52,20 @@ class TimeClockStatusCard extends StatelessWidget {
     final canReenter = timesheet?.canReCheckIn == true;
     final carriedOver = open && timesheet!.isCarriedOverOpenShift;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final shiftDone = completed && !canReenter;
+    final scheduledStart = timesheet?.scheduledCheckIn;
+    final scheduledEnd = timesheet?.scheduledCheckOut;
+    final scheduledMinutes = scheduledStart != null && scheduledEnd != null
+        ? scheduledEnd.difference(scheduledStart).inMinutes
+        : recommendedWorkMinutes;
+    final dayMinutes = scheduledMinutes > 0 ? scheduledMinutes : 8 * 60;
+    final arcProgress = shiftDone ? 1.0 : (open ? elapsed.inMinutes / dayMinutes : 0.0);
+    final timeFormat = DateFormat('h:mm a', locale.toString());
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.surface.withValues(alpha: isDark ? 0.94 : 0.97),
-        borderRadius: BorderRadius.circular(18),
+        color: colors.surface.withValues(alpha: isDark ? 0.95 : 0.98),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(color: colors.border.withValues(alpha: 0.9)),
         boxShadow: [
           BoxShadow(
@@ -65,7 +76,7 @@ class TimeClockStatusCard extends StatelessWidget {
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 12, 16),
+        padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -81,11 +92,7 @@ class TimeClockStatusCard extends StatelessWidget {
                       canReenter: canReenter,
                       carriedOver: carriedOver,
                     ),
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: colors.textSecondary,
-                    ),
+                    style: AppType.display(context, size: 17, color: colors.textPrimary),
                   ),
                 ),
                 if (onOpenNotifications != null)
@@ -95,24 +102,53 @@ class TimeClockStatusCard extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 6),
-            Text(
-              open ? _formatElapsed(elapsed) : DateFormat('h:mm a', locale.toString()).format(now),
-              style: TextStyle(
-                fontSize: 34,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.8,
-                height: 1.05,
-                color: colors.textPrimary,
+            const SizedBox(height: 14),
+            Center(
+              child: ProgressRing(
+                progress: arcProgress,
+                started: open || shiftDone,
+                color: open && carriedOver ? colors.warning : colors.primary,
+                trackColor: colors.border,
+                semanticLabel: _headline(
+                  l10n,
+                  open: open,
+                  completed: completed,
+                  canReenter: canReenter,
+                  carriedOver: carriedOver,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        open ? _formatElapsed(elapsed) : timeFormat.format(now),
+                        style: AppType.mono(size: 34, color: colors.textPrimary),
+                      ),
+                    ),
+                    if (scheduledStart != null && scheduledEnd != null) ...[
+                      const SizedBox(height: 4),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '${timeFormat.format(scheduledStart)} – ${timeFormat.format(scheduledEnd)}',
+                          style: AppType.mono(size: 11.5, color: colors.textSecondary),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 8),
-            _StatusLine(
-              open: open,
-              completed: completed,
-              canReenter: canReenter,
-              carriedOver: carriedOver,
-              timesheet: timesheet,
+            const SizedBox(height: 12),
+            Center(
+              child: _StatusLine(
+                open: open,
+                completed: completed,
+                canReenter: canReenter,
+                carriedOver: carriedOver,
+                timesheet: timesheet,
+              ),
             ),
             if (timesheet != null || recommendedWorkMinutes > 0) ...[
               const SizedBox(height: 8),
@@ -392,6 +428,7 @@ class _WorkedSummary extends StatelessWidget {
     if (scheduled <= 0 && worked <= 0) return const SizedBox.shrink();
 
     return Wrap(
+      alignment: WrapAlignment.center,
       spacing: 8,
       runSpacing: 6,
       children: [
@@ -449,6 +486,7 @@ class _StatusLine extends StatelessWidget {
     };
 
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Container(
           width: 8,

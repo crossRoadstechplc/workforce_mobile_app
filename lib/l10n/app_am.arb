@@ -388,5 +388,11 @@
   "leaveRequestCancelled": "የፍቃድ ጥያቄ ተሰርዟል።",
   "cancelLeaveConfirmTitle": "ይህን የፍቃድ ጥያቄ ይሰርዙ?",
   "cancelLeaveConfirmBody": "ጥያቄው ይሰረዛል፤ ለአስተዳዳሪው አይታይም። በኋላ እንደገና መጠየቅ ይችላሉ።",
-  "keepRequest": "ጥያቄውን አቆይ"
+  "keepRequest": "ጥያቄውን አቆይ",
+  "tabToday": "ዛሬ",
+  "tabWeek": "ሳምንት",
+  "tabTimeOff": "ፍቃድ",
+  "tabInbox": "መልዕክት",
+  "tabMe": "እኔ",
+  "more": "ተጨማሪ"
 }

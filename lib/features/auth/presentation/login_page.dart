@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/localization/l10n_extensions.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_theme_extension.dart';
+import '../../../core/theme/app_typography.dart';
 import '../application/session_controller.dart';
 import 'context_picker.dart';
 
@@ -73,7 +76,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Widget build(BuildContext context) {
     final session = ref.watch(sessionControllerProvider);
     final l10n = context.l10n;
-    final colors = context.appColors;
 
     if (session.status == SessionStatus.selectContext && session.pendingContext != null) {
       final pending = session.pendingContext!;
@@ -109,7 +111,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       );
     }
 
-    return Scaffold(
+    // The sign-in screen always uses the dark "night" palette from the theme.
+    return Theme(
+      data: AppTheme.dark(Localizations.localeOf(context)),
+      child: Builder(builder: (context) {
+        final colors = context.appColors;
+        // Dark sign-in screen: keep the status bar icons light so they stay visible.
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+          child: Scaffold(
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -122,18 +132,26 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Align(
-                      child: Image.asset(
-                        'lib/logo.png',
+                      child: Container(
+                        width: 96,
                         height: 96,
-                        fit: BoxFit.contain,
-                        filterQuality: FilterQuality.high,
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(28),
+                        ),
+                        child: Image.asset(
+                          'lib/logo.png',
+                          fit: BoxFit.contain,
+                          filterQuality: FilterQuality.high,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 24),
                     Text(
                       l10n.loginTitle,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+                      style: AppType.display(context, size: 34, color: colors.textPrimary),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -188,6 +206,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           ),
         ),
       ),
+    ),
+        );
+      }),
     );
   }
 }

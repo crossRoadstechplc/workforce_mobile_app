@@ -1639,4 +1639,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tasksComposerEmptyBody =>
       'Type your first task in the list above. New line adds the next one, Sub-task moves it one level in (up to three levels).';
+
+  @override
+  String get tabToday => 'Today';
+
+  @override
+  String get tabWeek => 'Week';
+
+  @override
+  String get tabTimeOff => 'Time off';
+
+  @override
+  String get tabInbox => 'Inbox';
+
+  @override
+  String get tabMe => 'Me';
+
+  @override
+  String get more => 'More';
 }

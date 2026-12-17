@@ -11,6 +11,7 @@ import '../../../core/theme/app_theme_extension.dart';
 import '../../../core/widgets/app_error_view.dart';
 import '../../../core/widgets/app_skeleton.dart';
 import '../../../core/widgets/responsive_content.dart';
+import '../../../core/widgets/slide_to_confirm.dart';
 import '../../attendance/application/attendance_controller.dart';
 import '../../attendance/application/location_preview_controller.dart';
 import '../../attendance/data/attendance_models.dart';
@@ -396,66 +397,51 @@ class _TimeClockBody extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         if (showCheckIn && locationRequired && zoneStatus == LocationZoneStatus.outside) ...[
-                          Text(
-                            l10n.moveInsideZone,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 12, color: colors.warning, fontWeight: FontWeight.w500),
+                          Center(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: colors.surface,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                l10n.moveInsideZone,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: 12, color: colors.warning, fontWeight: FontWeight.w500),
+                              ),
+                            ),
                           ),
                           const SizedBox(height: 10),
                         ],
                         if (showCheckIn)
-                          SizedBox(
-                            height: 54,
-                            child: FilledButton.icon(
-                              onPressed: canCheckIn ? onCheckIn : null,
-                              icon: busy
-                                  ? SizedBox(
-                                      width: 18,
-                                      height: 18,
-                                      child: CircularProgressIndicator(strokeWidth: 2, color: colors.surface),
-                                    )
-                                  : const Icon(Icons.login_rounded),
-                              label: Text(busy && locationRequired ? l10n.checkingLocation : l10n.checkIn),
-                              style: FilledButton.styleFrom(
-                                backgroundColor: colors.primary,
-                                foregroundColor: colors.surface,
-                                disabledBackgroundColor: colors.muted,
-                                disabledForegroundColor: colors.textSecondary,
-                                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                              ),
-                            ),
+                          SlideToConfirm(
+                            key: const ValueKey('slide-check-in'),
+                            label: l10n.checkIn,
+                            icon: Icons.login_rounded,
+                            color: colors.primary,
+                            loading: busy,
+                            loadingLabel: locationRequired ? l10n.checkingLocation : l10n.checkIn,
+                            onConfirmed: canCheckIn ? onCheckIn : null,
                           ),
                         if (showCheckOut)
-                          SizedBox(
-                            height: 54,
-                            child: FilledButton.icon(
-                              onPressed: busy ? null : onCheckOut,
-                              icon: busy
-                                  ? SizedBox(
-                                      width: 18,
-                                      height: 18,
-                                      child: CircularProgressIndicator(strokeWidth: 2, color: colors.surface),
-                                    )
-                                  : const Icon(Icons.logout_rounded),
-                              label: Text(busy && locationRequired ? l10n.checkingLocation : (carriedOver ? l10n.closeShift : l10n.checkOut)),
-                              style: FilledButton.styleFrom(
-                                backgroundColor: colors.error,
-                                foregroundColor: Colors.white,
-                                disabledBackgroundColor: colors.muted,
-                                disabledForegroundColor: colors.textSecondary,
-                                textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                              ),
-                            ),
+                          SlideToConfirm(
+                            key: const ValueKey('slide-check-out'),
+                            label: carriedOver ? l10n.closeShift : l10n.checkOut,
+                            icon: Icons.logout_rounded,
+                            color: colors.error,
+                            loading: busy,
+                            loadingLabel: locationRequired
+                                ? l10n.checkingLocation
+                                : (carriedOver ? l10n.closeShift : l10n.checkOut),
+                            onConfirmed: busy ? null : onCheckOut,
                           ),
                         if (showCompleted)
                           Container(
-                            height: 54,
+                            height: 60,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
                               color: colors.successBg,
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(999),
                             ),
                             child: Text(
                               l10n.attendanceCompleted,
@@ -475,34 +461,14 @@ class _TimeClockBody extends StatelessWidget {
   }
 }
 
+/// Holds the check-in / check-out control over the map. No panel or border:
+/// the slider stands on its own.
 class _ActionDock extends StatelessWidget {
   const _ActionDock({required this.child});
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.appColors;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surface.withValues(alpha: isDark ? 0.95 : 0.98),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: colors.border),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.1),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-        child: child,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => child;
 }
 
 String _checkInToast(BuildContext context, DateTime now, Timesheet result) {

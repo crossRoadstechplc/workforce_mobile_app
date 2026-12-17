@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/localization/locale_controller.dart';
 import '../../../core/theme/app_theme_extension.dart';
@@ -142,6 +143,13 @@ class SettingsPage extends ConsumerWidget {
                 title: Text(l10n.changePassword),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => _changePassword(context, ref),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Center(
+              child: Text(
+                l10n.appVersionLabel(AppConfig.appVersion),
+                style: TextStyle(fontSize: 12, color: colors.textSecondary),
               ),
             ),
           ],
