@@ -574,5 +574,163 @@
   "reportFrom": "From {name}",
   "@reportFrom": {
     "placeholders": { "name": { "type": "String" } }
-  }
+  },
+  "editLeaveRequest": "Edit leave request",
+  "saveChanges": "Save changes",
+  "requestAgain": "Request again",
+  "leaveRequestUpdated": "Leave request updated.",
+  "leaveRequestCancelled": "Leave request cancelled.",
+  "cancelLeaveConfirmTitle": "Cancel this leave request?",
+  "cancelLeaveConfirmBody": "It will be withdrawn and no longer shown to your manager. You can request it again later.",
+  "keepRequest": "Keep request",
+  "navTaskOperations": "Task Operations",
+  "tasksGreetingMorning": "Good morning, {name}",
+  "@tasksGreetingMorning": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "tasksGreetingAfternoon": "Good afternoon, {name}",
+  "@tasksGreetingAfternoon": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "tasksGreetingEvening": "Good evening, {name}",
+  "@tasksGreetingEvening": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "tasksWelcomeSubtitle": "List this week's tasks and sub-tasks for the team meeting.",
+  "tasksWeekNumber": "Week {number}",
+  "@tasksWeekNumber": {
+    "placeholders": { "number": { "type": "int" } }
+  },
+  "tasksThisWeek": "This week",
+  "tasksPickWeek": "Choose a week",
+  "tasksAddTask": "Add task",
+  "tasksEditTask": "Edit task",
+  "tasksEmptyTitle": "No tasks for this week",
+  "tasksEmptyBody": "Add the projects you're working on this week and break them into sub-tasks.",
+  "tasksStatusAll": "All",
+  "tasksStatusPlanned": "Planned",
+  "tasksStatusInProgress": "In progress",
+  "tasksStatusDone": "Done",
+  "tasksStatusBlocked": "Blocked",
+  "tasksPriorityLow": "Low",
+  "tasksPriorityMedium": "Medium",
+  "tasksPriorityHigh": "High",
+  "tasksPriorityLabel": "Priority: {priority}",
+  "@tasksPriorityLabel": {
+    "placeholders": { "priority": { "type": "String" } }
+  },
+  "tasksFieldWeek": "Week",
+  "tasksFieldTitle": "Task / project",
+  "tasksFieldDescription": "Details",
+  "tasksFieldCategory": "Project / category",
+  "tasksFieldAssignees": "Lead / team",
+  "tasksAssigneesHint": "e.g. Lead: Samuel · Fikadu, Dawit",
+  "tasksFieldStatus": "Status",
+  "tasksFieldPriority": "Priority",
+  "tasksFieldPlannedHours": "Planned hours",
+  "tasksFieldActualHours": "Actual hours",
+  "tasksFieldRemarks": "Remarks",
+  "tasksSubtasks": "Sub-tasks",
+  "tasksAddSubtask": "Add sub-task",
+  "tasksSubtaskHint": "Type a sub-task and press Enter",
+  "tasksEditSubtask": "Edit sub-task",
+  "tasksSubtasksDone": "{done}/{total} done",
+  "@tasksSubtasksDone": {
+    "placeholders": { "done": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "tasksHoursInvalid": "Use a number from 0 to 168",
+  "tasksTitleRequired": "Enter a task title",
+  "tasksSaved": "Task saved",
+  "tasksAdded": "{count, plural, =1{1 task added} other{{count} tasks added}}",
+  "@tasksAdded": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "tasksDeleted": "Task deleted",
+  "tasksUndo": "Undo",
+  "tasksRestore": "Restore",
+  "tasksRestored": "Task restored",
+  "tasksDeleteConfirmTitle": "Delete this task?",
+  "tasksDeleteConfirmBody": "It will be removed from your sheet together with its sub-tasks. The deletion is kept in your activity log and can be undone.",
+  "tasksDeleteSubtaskConfirmTitle": "Delete this sub-task?",
+  "tasksDuplicateNextWeek": "Copy to next week",
+  "tasksCopiedNextWeek": "Copied to next week",
+  "tasksCarryOver": "Carry over unfinished tasks from last week",
+  "tasksCarryOverNone": "Last week has no unfinished tasks.",
+  "tasksCarryOverConfirm": "{count, plural, =1{Copy 1 unfinished task (with its open sub-tasks) from last week into this week?} other{Copy {count} unfinished tasks (with their open sub-tasks) from last week into this week?}}",
+  "@tasksCarryOverConfirm": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "tasksCarryOverAction": "Copy",
+  "tasksShowDeleted": "Show deleted tasks",
+  "tasksActivityLog": "Activity log",
+  "tasksLogSubtitle": "Every change to this week's tasks.",
+  "tasksLogEmpty": "No changes for this week yet.",
+  "tasksLogCreated": "Added",
+  "tasksLogUpdated": "Edited",
+  "tasksLogDeleted": "Deleted",
+  "tasksLogRestored": "Restored",
+  "tasksLogSubtaskOf": "Sub-task of {parent}",
+  "@tasksLogSubtaskOf": {
+    "placeholders": { "parent": { "type": "String" } }
+  },
+  "tasksLate": "Late",
+  "tasksLateHint": "Added after the week ended",
+  "tasksSummaryTasks": "Tasks",
+  "tasksSummaryHours": "Hours",
+  "tasksSearchHint": "Search tasks",
+  "tasksMore": "More options",
+  "tasksDeletedLabel": "Deleted",
+  "tasksMyTasks": "My tasks",
+  "tasksMyTeam": "My team",
+  "tasksMeeting": "Meeting",
+  "tasksMeetingReview": "Meeting review",
+  "tasksMeetingOutcome": "Outcome",
+  "tasksMeetingDone": "Done",
+  "tasksMeetingPartial": "Partial",
+  "tasksMeetingNotDone": "Not done",
+  "tasksMeetingNotReviewed": "Not reviewed",
+  "tasksReviewWeek": "Review week",
+  "tasksEditReview": "Edit review",
+  "tasksClearReview": "Clear review",
+  "tasksGeneralNote": "General note",
+  "tasksGeneralNoteHint": "Feedback and next steps. The employee sees this.",
+  "tasksPrivateNote": "Private note",
+  "tasksPrivateNoteHint": "Only you and admins can see this.",
+  "tasksReviewSaved": "Meeting review saved",
+  "tasksReviewCleared": "Meeting review cleared",
+  "tasksReviewPickOutcome": "Choose Done, Partial or Not done",
+  "tasksReviewedBy": "Reviewed by {name}",
+  "@tasksReviewedBy": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "tasksSupervisorLine": "Supervisor: {name}",
+  "@tasksSupervisorLine": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "tasksTeamReviewed": "{reviewed} of {total} reviewed",
+  "@tasksTeamReviewed": {
+    "placeholders": { "reviewed": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "tasksTeamEmpty": "No direct reports",
+  "tasksTeamNoTasks": "No tasks this week",
+  "tasksTeamSheetEmpty": "No tasks for this week yet.",
+  "tasksComposerHint": "Add a task…",
+  "tasksComposerNextHint": "Next task",
+  "tasksComposerSubtaskHint": "Sub-task",
+  "tasksComposerKeys": "Keyboard: Enter new line · Tab one level in · Shift+Tab back · Ctrl+Enter save",
+  "tasksComposerIndent": "Sub-task",
+  "tasksComposerOutdent": "Back",
+  "tasksComposerNewLine": "New line",
+  "tasksComposerRemoveLine": "Remove",
+  "tasksShowSubtasks": "Show sub-tasks",
+  "tasksHideSubtasks": "Hide sub-tasks",
+  "tasksComposerSave": "{count, plural, =1{Save 1 task} other{Save {count} tasks}}",
+  "@tasksComposerSave": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksComposerEmptyBody": "Type your first task in the list above. New line adds the next one, Sub-task moves it one level in (up to three levels)."
 }

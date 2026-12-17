@@ -12,7 +12,6 @@ import '../../leave/application/leave_controller.dart';
 import '../../company_assets/application/company_asset_controller.dart';
 import '../../notifications/application/notification_controller.dart';
 import '../../chat/application/chat_controller.dart';
-import '../../task_operations/application/task_operations_launcher.dart';
 
 /// Admin-dashboard-aligned sidebar palette (light + dark).
 class _SidebarPalette {
@@ -204,21 +203,9 @@ class _SidebarBody extends ConsumerWidget {
               _NavTile(
                 palette: palette,
                 icon: Icons.checklist_outlined,
-                label: 'Task Operations',
-                selected: false,
-                onTap: () async {
-                  if (!permanent && Navigator.of(context).canPop()) {
-                    Navigator.of(context).pop();
-                  }
-                  try {
-                    await ref.read(taskOperationsLauncherProvider).open();
-                  } catch (e) {
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Could not open Task Operations: $e')),
-                    );
-                  }
-                },
+                label: l10n.navTaskOperations,
+                selected: location.startsWith('/tasks'),
+                onTap: () => _go(context, '/tasks'),
               ),
               _NavTile(
                 palette: palette,

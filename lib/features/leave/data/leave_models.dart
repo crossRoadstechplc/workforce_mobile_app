@@ -3,9 +3,11 @@ double parseLeaveDays(Object? value) {
   return double.tryParse(value?.toString() ?? '') ?? 0;
 }
 
+/// Leave days as people read them: 16, 6.5, 0.5 (no trailing zeros).
 String formatLeaveDays(double value) {
-  if (value == value.roundToDouble()) return value.toStringAsFixed(0);
-  return value.toStringAsFixed(value.abs() < 10 ? 2 : 1);
+  final rounded = (value * 100).roundToDouble() / 100;
+  if (rounded == rounded.roundToDouble()) return rounded.toStringAsFixed(0);
+  return rounded.toStringAsFixed(2).replaceFirst(RegExp(r'0+$'), '');
 }
 
 enum LeaveDaySession {
@@ -83,6 +85,7 @@ class LeaveType {
 class LeaveRequestItem {
   const LeaveRequestItem({
     required this.id,
+    this.leaveTypeId,
     required this.leaveTypeName,
     required this.startDate,
     required this.endDate,
@@ -94,6 +97,7 @@ class LeaveRequestItem {
     this.days = const [],
   });
   final String id;
+  final String? leaveTypeId;
   final String leaveTypeName;
   final DateTime startDate;
   final DateTime endDate;
@@ -109,6 +113,7 @@ class LeaveRequestItem {
     final latestDecision = decisions.isEmpty ? null : decisions.first as Map<String, dynamic>;
     return LeaveRequestItem(
       id: json['id'] as String,
+      leaveTypeId: (json['leaveTypeId'] ?? (json['leaveType'] as Map<String, dynamic>?)?['id'])?.toString(),
       leaveTypeName: (json['leaveType'] as Map<String, dynamic>?)?['name']?.toString() ?? 'Leave',
       startDate: DateTime.parse(json['startDate'] as String).toLocal(),
       endDate: DateTime.parse(json['endDate'] as String).toLocal(),

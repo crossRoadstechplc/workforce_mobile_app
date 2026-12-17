@@ -2287,6 +2287,696 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {name}'**
   String reportFrom(String name);
+
+  /// No description provided for @editLeaveRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit leave request'**
+  String get editLeaveRequest;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
+
+  /// No description provided for @requestAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Request again'**
+  String get requestAgain;
+
+  /// No description provided for @leaveRequestUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave request updated.'**
+  String get leaveRequestUpdated;
+
+  /// No description provided for @leaveRequestCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave request cancelled.'**
+  String get leaveRequestCancelled;
+
+  /// No description provided for @cancelLeaveConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this leave request?'**
+  String get cancelLeaveConfirmTitle;
+
+  /// No description provided for @cancelLeaveConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be withdrawn and no longer shown to your manager. You can request it again later.'**
+  String get cancelLeaveConfirmBody;
+
+  /// No description provided for @keepRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep request'**
+  String get keepRequest;
+
+  /// No description provided for @navTaskOperations.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Operations'**
+  String get navTaskOperations;
+
+  /// No description provided for @tasksGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String tasksGreetingMorning(String name);
+
+  /// No description provided for @tasksGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String tasksGreetingAfternoon(String name);
+
+  /// No description provided for @tasksGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String tasksGreetingEvening(String name);
+
+  /// No description provided for @tasksWelcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'List this week\'s tasks and sub-tasks for the team meeting.'**
+  String get tasksWelcomeSubtitle;
+
+  /// No description provided for @tasksWeekNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {number}'**
+  String tasksWeekNumber(int number);
+
+  /// No description provided for @tasksThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get tasksThisWeek;
+
+  /// No description provided for @tasksPickWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a week'**
+  String get tasksPickWeek;
+
+  /// No description provided for @tasksAddTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get tasksAddTask;
+
+  /// No description provided for @tasksEditTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get tasksEditTask;
+
+  /// No description provided for @tasksEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks for this week'**
+  String get tasksEmptyTitle;
+
+  /// No description provided for @tasksEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the projects you\'re working on this week and break them into sub-tasks.'**
+  String get tasksEmptyBody;
+
+  /// No description provided for @tasksStatusAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tasksStatusAll;
+
+  /// No description provided for @tasksStatusPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get tasksStatusPlanned;
+
+  /// No description provided for @tasksStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get tasksStatusInProgress;
+
+  /// No description provided for @tasksStatusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tasksStatusDone;
+
+  /// No description provided for @tasksStatusBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get tasksStatusBlocked;
+
+  /// No description provided for @tasksPriorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get tasksPriorityLow;
+
+  /// No description provided for @tasksPriorityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get tasksPriorityMedium;
+
+  /// No description provided for @tasksPriorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get tasksPriorityHigh;
+
+  /// No description provided for @tasksPriorityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority: {priority}'**
+  String tasksPriorityLabel(String priority);
+
+  /// No description provided for @tasksFieldWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get tasksFieldWeek;
+
+  /// No description provided for @tasksFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Task / project'**
+  String get tasksFieldTitle;
+
+  /// No description provided for @tasksFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get tasksFieldDescription;
+
+  /// No description provided for @tasksFieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Project / category'**
+  String get tasksFieldCategory;
+
+  /// No description provided for @tasksFieldAssignees.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead / team'**
+  String get tasksFieldAssignees;
+
+  /// No description provided for @tasksAssigneesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Lead: Samuel · Fikadu, Dawit'**
+  String get tasksAssigneesHint;
+
+  /// No description provided for @tasksFieldStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get tasksFieldStatus;
+
+  /// No description provided for @tasksFieldPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get tasksFieldPriority;
+
+  /// No description provided for @tasksFieldPlannedHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned hours'**
+  String get tasksFieldPlannedHours;
+
+  /// No description provided for @tasksFieldActualHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual hours'**
+  String get tasksFieldActualHours;
+
+  /// No description provided for @tasksFieldRemarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Remarks'**
+  String get tasksFieldRemarks;
+
+  /// No description provided for @tasksSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-tasks'**
+  String get tasksSubtasks;
+
+  /// No description provided for @tasksAddSubtask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add sub-task'**
+  String get tasksAddSubtask;
+
+  /// No description provided for @tasksSubtaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a sub-task and press Enter'**
+  String get tasksSubtaskHint;
+
+  /// No description provided for @tasksEditSubtask.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit sub-task'**
+  String get tasksEditSubtask;
+
+  /// No description provided for @tasksSubtasksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total} done'**
+  String tasksSubtasksDone(int done, int total);
+
+  /// No description provided for @tasksHoursInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a number from 0 to 168'**
+  String get tasksHoursInvalid;
+
+  /// No description provided for @tasksTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a task title'**
+  String get tasksTitleRequired;
+
+  /// No description provided for @tasksSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Task saved'**
+  String get tasksSaved;
+
+  /// No description provided for @tasksAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 task added} other{{count} tasks added}}'**
+  String tasksAdded(int count);
+
+  /// No description provided for @tasksDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Task deleted'**
+  String get tasksDeleted;
+
+  /// No description provided for @tasksUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get tasksUndo;
+
+  /// No description provided for @tasksRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get tasksRestore;
+
+  /// No description provided for @tasksRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Task restored'**
+  String get tasksRestored;
+
+  /// No description provided for @tasksDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this task?'**
+  String get tasksDeleteConfirmTitle;
+
+  /// No description provided for @tasksDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from your sheet together with its sub-tasks. The deletion is kept in your activity log and can be undone.'**
+  String get tasksDeleteConfirmBody;
+
+  /// No description provided for @tasksDeleteSubtaskConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this sub-task?'**
+  String get tasksDeleteSubtaskConfirmTitle;
+
+  /// No description provided for @tasksDuplicateNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy to next week'**
+  String get tasksDuplicateNextWeek;
+
+  /// No description provided for @tasksCopiedNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to next week'**
+  String get tasksCopiedNextWeek;
+
+  /// No description provided for @tasksCarryOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry over unfinished tasks from last week'**
+  String get tasksCarryOver;
+
+  /// No description provided for @tasksCarryOverNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week has no unfinished tasks.'**
+  String get tasksCarryOverNone;
+
+  /// No description provided for @tasksCarryOverConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Copy 1 unfinished task (with its open sub-tasks) from last week into this week?} other{Copy {count} unfinished tasks (with their open sub-tasks) from last week into this week?}}'**
+  String tasksCarryOverConfirm(int count);
+
+  /// No description provided for @tasksCarryOverAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get tasksCarryOverAction;
+
+  /// No description provided for @tasksShowDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Show deleted tasks'**
+  String get tasksShowDeleted;
+
+  /// No description provided for @tasksActivityLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity log'**
+  String get tasksActivityLog;
+
+  /// No description provided for @tasksLogSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every change to this week\'s tasks.'**
+  String get tasksLogSubtitle;
+
+  /// No description provided for @tasksLogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes for this week yet.'**
+  String get tasksLogEmpty;
+
+  /// No description provided for @tasksLogCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get tasksLogCreated;
+
+  /// No description provided for @tasksLogUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get tasksLogUpdated;
+
+  /// No description provided for @tasksLogDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get tasksLogDeleted;
+
+  /// No description provided for @tasksLogRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored'**
+  String get tasksLogRestored;
+
+  /// No description provided for @tasksLogSubtaskOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-task of {parent}'**
+  String tasksLogSubtaskOf(String parent);
+
+  /// No description provided for @tasksLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get tasksLate;
+
+  /// No description provided for @tasksLateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Added after the week ended'**
+  String get tasksLateHint;
+
+  /// No description provided for @tasksSummaryTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasksSummaryTasks;
+
+  /// No description provided for @tasksSummaryHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get tasksSummaryHours;
+
+  /// No description provided for @tasksSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get tasksSearchHint;
+
+  /// No description provided for @tasksMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get tasksMore;
+
+  /// No description provided for @tasksDeletedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get tasksDeletedLabel;
+
+  /// No description provided for @tasksMyTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'My tasks'**
+  String get tasksMyTasks;
+
+  /// No description provided for @tasksMyTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'My team'**
+  String get tasksMyTeam;
+
+  /// No description provided for @tasksMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting'**
+  String get tasksMeeting;
+
+  /// No description provided for @tasksMeetingReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting review'**
+  String get tasksMeetingReview;
+
+  /// No description provided for @tasksMeetingOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Outcome'**
+  String get tasksMeetingOutcome;
+
+  /// No description provided for @tasksMeetingDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tasksMeetingDone;
+
+  /// No description provided for @tasksMeetingPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get tasksMeetingPartial;
+
+  /// No description provided for @tasksMeetingNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done'**
+  String get tasksMeetingNotDone;
+
+  /// No description provided for @tasksMeetingNotReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not reviewed'**
+  String get tasksMeetingNotReviewed;
+
+  /// No description provided for @tasksReviewWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Review week'**
+  String get tasksReviewWeek;
+
+  /// No description provided for @tasksEditReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit review'**
+  String get tasksEditReview;
+
+  /// No description provided for @tasksClearReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear review'**
+  String get tasksClearReview;
+
+  /// No description provided for @tasksGeneralNote.
+  ///
+  /// In en, this message translates to:
+  /// **'General note'**
+  String get tasksGeneralNote;
+
+  /// No description provided for @tasksGeneralNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback and next steps. The employee sees this.'**
+  String get tasksGeneralNoteHint;
+
+  /// No description provided for @tasksPrivateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Private note'**
+  String get tasksPrivateNote;
+
+  /// No description provided for @tasksPrivateNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you and admins can see this.'**
+  String get tasksPrivateNoteHint;
+
+  /// No description provided for @tasksReviewSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting review saved'**
+  String get tasksReviewSaved;
+
+  /// No description provided for @tasksReviewCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting review cleared'**
+  String get tasksReviewCleared;
+
+  /// No description provided for @tasksReviewPickOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Done, Partial or Not done'**
+  String get tasksReviewPickOutcome;
+
+  /// No description provided for @tasksReviewedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed by {name}'**
+  String tasksReviewedBy(String name);
+
+  /// No description provided for @tasksSupervisorLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor: {name}'**
+  String tasksSupervisorLine(String name);
+
+  /// No description provided for @tasksTeamReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'{reviewed} of {total} reviewed'**
+  String tasksTeamReviewed(int reviewed, int total);
+
+  /// No description provided for @tasksTeamEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No direct reports'**
+  String get tasksTeamEmpty;
+
+  /// No description provided for @tasksTeamNoTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks this week'**
+  String get tasksTeamNoTasks;
+
+  /// No description provided for @tasksTeamSheetEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks for this week yet.'**
+  String get tasksTeamSheetEmpty;
+
+  /// No description provided for @tasksComposerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task…'**
+  String get tasksComposerHint;
+
+  /// No description provided for @tasksComposerNextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Next task'**
+  String get tasksComposerNextHint;
+
+  /// No description provided for @tasksComposerSubtaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-task'**
+  String get tasksComposerSubtaskHint;
+
+  /// No description provided for @tasksComposerKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard: Enter new line · Tab one level in · Shift+Tab back · Ctrl+Enter save'**
+  String get tasksComposerKeys;
+
+  /// No description provided for @tasksComposerIndent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-task'**
+  String get tasksComposerIndent;
+
+  /// No description provided for @tasksComposerOutdent.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tasksComposerOutdent;
+
+  /// No description provided for @tasksComposerNewLine.
+  ///
+  /// In en, this message translates to:
+  /// **'New line'**
+  String get tasksComposerNewLine;
+
+  /// No description provided for @tasksComposerRemoveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get tasksComposerRemoveLine;
+
+  /// No description provided for @tasksShowSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Show sub-tasks'**
+  String get tasksShowSubtasks;
+
+  /// No description provided for @tasksHideSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide sub-tasks'**
+  String get tasksHideSubtasks;
+
+  /// No description provided for @tasksComposerSave.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Save 1 task} other{Save {count} tasks}}'**
+  String tasksComposerSave(int count);
+
+  /// No description provided for @tasksComposerEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your first task in the list above. New line adds the next one, Sub-task moves it one level in (up to three levels).'**
+  String get tasksComposerEmptyBody;
 }
 
 class _AppLocalizationsDelegate

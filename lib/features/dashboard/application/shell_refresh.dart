@@ -6,6 +6,7 @@ import '../../history/application/history_controller.dart';
 import '../../leave/application/leave_controller.dart';
 import '../../company_assets/application/company_asset_controller.dart';
 import '../../meetings/application/meeting_controller.dart';
+import '../../weekly_tasks/application/weekly_task_controller.dart';
 import '../../evaluation/application/evaluation_controller.dart';
 import '../../reports/application/report_controller.dart';
 import '../../notifications/application/notification_controller.dart';
@@ -42,6 +43,16 @@ Future<void> refreshForRoute(WidgetRef ref, String path) async {
   }
   if (path.startsWith('/meetings')) {
     await ref.read(meetingControllerProvider.notifier).refresh();
+    return;
+  }
+  if (path.startsWith('/tasks/team/')) {
+    ref.invalidate(teamMemberWeekProvider);
+    ref.invalidate(teamWeekProvider);
+    return;
+  }
+  if (path.startsWith('/tasks')) {
+    ref.invalidate(teamWeekProvider);
+    await ref.read(weeklyTaskControllerProvider.notifier).refresh();
     return;
   }
   if (path.startsWith('/chat')) {

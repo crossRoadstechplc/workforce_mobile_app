@@ -39,6 +39,7 @@ class _AppShellState extends ConsumerState<AppShell> {
     if (location.startsWith('/leave')) return l10n.navLeave;
     if (location.startsWith('/assets')) return l10n.navCompanyAssets;
     if (location.startsWith('/meetings')) return l10n.navMeetings;
+    if (location.startsWith('/tasks')) return l10n.navTaskOperations;
     if (location.startsWith('/chat')) return l10n.navChat;
     if (location.startsWith('/evaluations')) return l10n.navPerformance;
     if (location.startsWith('/reports')) return l10n.navReports;

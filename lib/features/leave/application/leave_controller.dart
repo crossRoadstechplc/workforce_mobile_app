@@ -82,6 +82,25 @@ class LeaveController extends AsyncNotifier<LeaveState> {
     await refresh();
   }
 
+  Future<void> edit(
+    String id, {
+    required String leaveTypeId,
+    required DateTime startDate,
+    required DateTime endDate,
+    required String reason,
+    List<LeaveDayDraft> days = const [],
+  }) async {
+    await ref.read(leaveRepositoryProvider).update(
+          id,
+          leaveTypeId: leaveTypeId,
+          startDate: startDate,
+          endDate: endDate,
+          reason: reason,
+          days: days,
+        );
+    await refresh();
+  }
+
   Future<void> cancel(String id) async {
     await ref.read(leaveRepositoryProvider).cancel(id);
     await refresh();

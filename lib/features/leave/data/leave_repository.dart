@@ -32,19 +32,48 @@ class LeaveRepository {
     try {
       final r = await _dio.post<Map<String, dynamic>>(
         ApiEndpoints.leaveRequests,
-        data: {
-          'leaveTypeId': leaveTypeId,
-          'startDate': _date(startDate),
-          'endDate': _date(endDate),
-          'reason': reason.trim(),
-          if (days.isNotEmpty) 'days': days.map((d) => d.toJson()).toList(),
-        },
+        data: _body(leaveTypeId: leaveTypeId, startDate: startDate, endDate: endDate, reason: reason, days: days),
       );
       return LeaveRequestItem.fromJson(r.data!['data'] as Map<String, dynamic>);
     } on DioException catch (e) {
       throw ApiException.fromDio(e);
     }
   }
+
+  /// Edits a pending leave request.
+  Future<LeaveRequestItem> update(
+    String id, {
+    required String leaveTypeId,
+    required DateTime startDate,
+    required DateTime endDate,
+    required String reason,
+    List<LeaveDayDraft> days = const [],
+  }) async {
+    try {
+      final r = await _dio.patch<Map<String, dynamic>>(
+        '${ApiEndpoints.leaveRequests}/$id',
+        data: _body(leaveTypeId: leaveTypeId, startDate: startDate, endDate: endDate, reason: reason, days: days),
+      );
+      return LeaveRequestItem.fromJson(r.data!['data'] as Map<String, dynamic>);
+    } on DioException catch (e) {
+      throw ApiException.fromDio(e);
+    }
+  }
+
+  Map<String, dynamic> _body({
+    required String leaveTypeId,
+    required DateTime startDate,
+    required DateTime endDate,
+    required String reason,
+    required List<LeaveDayDraft> days,
+  }) =>
+      {
+        'leaveTypeId': leaveTypeId,
+        'startDate': _date(startDate),
+        'endDate': _date(endDate),
+        'reason': reason.trim(),
+        if (days.isNotEmpty) 'days': days.map((d) => d.toJson()).toList(),
+      };
 
   Future<void> cancel(String id,{String? reason}) async {
     try { await _dio.post<Map<String,dynamic>>('${ApiEndpoints.leaveRequests}/$id/cancel',data:{if(reason?.trim().isNotEmpty==true)'reason':reason!.trim()}); }

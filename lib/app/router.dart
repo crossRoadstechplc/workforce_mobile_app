@@ -12,6 +12,8 @@ import '../features/history/presentation/history_page.dart';
 import '../features/leave/presentation/leave_page.dart';
 import '../features/company_assets/presentation/company_assets_page.dart';
 import '../features/meetings/presentation/meetings_page.dart';
+import '../features/weekly_tasks/presentation/team_member_week_page.dart';
+import '../features/weekly_tasks/presentation/weekly_tasks_page.dart';
 import '../features/evaluation/presentation/evaluations_list_page.dart';
 import '../features/evaluation/presentation/evaluation_form_page.dart';
 import '../features/reports/presentation/report_detail_page.dart';
@@ -80,6 +82,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: '/leave', builder: (_, __) => const LeavePage()),
           GoRoute(path: '/assets', builder: (context, state) => const CompanyAssetsPage()),
           GoRoute(path: '/meetings', builder: (_, __) => const MeetingsPage()),
+          GoRoute(path: '/tasks', builder: (_, _) => const WeeklyTasksPage()),
+          GoRoute(
+            path: '/tasks/team/:employeeId',
+            builder: (_, state) => TeamMemberWeekPage(
+              employeeId: state.pathParameters['employeeId']!,
+              initialWeek: DateTime.tryParse(state.uri.queryParameters['week'] ?? ''),
+            ),
+          ),
           GoRoute(
             path: '/chat',
             builder: (_, __) => const ChatListPage(),

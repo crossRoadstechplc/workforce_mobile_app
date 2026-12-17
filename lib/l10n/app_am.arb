@@ -380,5 +380,13 @@
   "reportPrint": "አትም",
   "reportDownload": "አውርድ",
   "reportPdfFailed": "PDF ማዘጋጀት አልተቻለም።",
-  "reportFrom": "ከ{name}"
+  "reportFrom": "ከ{name}",
+  "editLeaveRequest": "የፍቃድ ጥያቄ አስተካክል",
+  "saveChanges": "ለውጦችን አስቀምጥ",
+  "requestAgain": "እንደገና ጠይቅ",
+  "leaveRequestUpdated": "የፍቃድ ጥያቄ ተስተካክሏል።",
+  "leaveRequestCancelled": "የፍቃድ ጥያቄ ተሰርዟል።",
+  "cancelLeaveConfirmTitle": "ይህን የፍቃድ ጥያቄ ይሰርዙ?",
+  "cancelLeaveConfirmBody": "ጥያቄው ይሰረዛል፤ ለአስተዳዳሪው አይታይም። በኋላ እንደገና መጠየቅ ይችላሉ።",
+  "keepRequest": "ጥያቄውን አቆይ"
 }

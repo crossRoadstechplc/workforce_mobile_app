@@ -21,23 +21,41 @@ class LeaveDraft {
   final List<LeaveDayDraft> days;
 }
 
+/// create: new request. edit: change a pending request. rerequest: new request pre-filled from an old one.
+enum LeaveSheetMode { create, edit, rerequest }
+
 Future<LeaveDraft?> showLeaveRequestSheet(
   BuildContext context,
   List<LeaveType> types, {
   AnnualLeaveBalance? balance,
+  LeaveRequestItem? initial,
+  LeaveSheetMode mode = LeaveSheetMode.create,
 }) {
   return showModalBottomSheet<LeaveDraft>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (_) => _LeaveRequestSheet(types: types, balance: balance),
+    builder: (_) => _LeaveRequestSheet(types: types, balance: balance, initial: initial, mode: mode),
   );
 }
 
+/// Leave dates are stored as UTC midnight; take the calendar date from UTC to avoid timezone shifts.
+DateTime _calendarDate(DateTime d) {
+  final utc = d.toUtc();
+  return DateTime(utc.year, utc.month, utc.day);
+}
+
 class _LeaveRequestSheet extends StatefulWidget {
-  const _LeaveRequestSheet({required this.types, this.balance});
+  const _LeaveRequestSheet({
+    required this.types,
+    this.balance,
+    this.initial,
+    this.mode = LeaveSheetMode.create,
+  });
   final List<LeaveType> types;
   final AnnualLeaveBalance? balance;
+  final LeaveRequestItem? initial;
+  final LeaveSheetMode mode;
   @override
   State<_LeaveRequestSheet> createState() => _State();
 }
@@ -48,6 +66,25 @@ class _State extends State<_LeaveRequestSheet> {
   DateTime? end;
   final reason = TextEditingController();
   final Map<String, LeaveDaySession> _sessions = {};
+
+  @override
+  void initState() {
+    super.initState();
+    final item = widget.initial;
+    if (item == null) return;
+    // Only pre-select a type that is still active, otherwise the dropdown has no matching item.
+    if (widget.types.any((t) => t.id == item.leaveTypeId)) typeId = item.leaveTypeId;
+    start = _calendarDate(item.startDate);
+    end = _calendarDate(item.endDate);
+    reason.text = item.reason;
+    for (final d in _rangeDays) {
+      _sessions[_key(d)] = LeaveDaySession.full;
+    }
+    for (final day in item.days) {
+      final key = _key(_calendarDate(day.date));
+      if (_sessions.containsKey(key)) _sessions[key] = day.session;
+    }
+  }
 
   @override
   void dispose() {
@@ -102,14 +139,17 @@ class _State extends State<_LeaveRequestSheet> {
 
   Future<void> pick(bool isStart) async {
     final now = DateTime.now();
-    final first = DateTime(now.year - 1, now.month, now.day);
-    final last = DateTime(now.year + 2);
+    var first = DateTime(now.year - 1, now.month, now.day);
+    var last = DateTime(now.year + 2);
+    // A pre-filled request may fall outside the default window; widen it so the picker can open.
+    if (start != null && start!.isBefore(first)) first = start!;
+    if (end != null && end!.isAfter(last)) last = end!;
     final initial = isStart ? (start ?? now) : (end ?? start ?? now);
     final value = await showDatePicker(
       context: context,
       firstDate: first,
       lastDate: last,
-      initialDate: initial.isBefore(first) ? first : initial,
+      initialDate: initial.isBefore(first) ? first : (initial.isAfter(last) ? last : initial),
     );
     if (value != null) {
       setState(() {
@@ -134,6 +174,12 @@ class _State extends State<_LeaveRequestSheet> {
     final tracksBalance = selectedType?.tracksBalance == true;
     final available = widget.balance?.available;
     final rangeDays = _rangeDays;
+    final title = switch (widget.mode) {
+      LeaveSheetMode.create => l10n.requestLeave,
+      LeaveSheetMode.edit => l10n.editLeaveRequest,
+      LeaveSheetMode.rerequest => l10n.requestAgain,
+    };
+    final submitLabel = widget.mode == LeaveSheetMode.edit ? l10n.saveChanges : l10n.submitLeaveRequest;
     final valid = typeId != null && start != null && end != null && !end!.isBefore(start!) && reason.text.trim().length >= 5;
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
@@ -142,7 +188,7 @@ class _State extends State<_LeaveRequestSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.requestLeave, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            Text(title, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
               value: typeId,
@@ -272,7 +318,7 @@ class _State extends State<_LeaveRequestSheet> {
                         ),
                       )
                   : null,
-              child: Text(l10n.submitLeaveRequest),
+              child: Text(submitLabel),
             ),
           ],
         ),

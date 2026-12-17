@@ -49,7 +49,11 @@ class ApiEndpoints {
   static const chatConversations = '/chat/conversations';
   static const chatGroups = '/chat/groups';
 
-  static const taskTrackerSessionExchange = '/task-tracker/session/exchange';
+  static const weeklyTasks = '/weekly-tasks';
+  static const weeklyTasksBulk = '/weekly-tasks/bulk';
+  static const weeklyTaskCategories = '/weekly-tasks/categories';
+  static const weeklyTaskLogs = '/weekly-tasks/logs';
+  static const weeklyTaskTeam = '/weekly-tasks/team';
 
   static const appVersion = '/app/version';
 }

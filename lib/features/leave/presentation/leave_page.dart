@@ -41,6 +41,80 @@ class LeavePage extends ConsumerWidget {
     }
   }
 
+  /// Edit a pending request, or re-request (submit a new one) from a cancelled/rejected one.
+  Future<void> _openExisting(
+    BuildContext context,
+    WidgetRef ref,
+    LeaveState state,
+    LeaveRequestItem item,
+    LeaveSheetMode mode,
+  ) async {
+    final l10n = context.l10n;
+    final draft = await showLeaveRequestSheet(
+      context,
+      state.types,
+      balance: state.balance,
+      initial: item,
+      mode: mode,
+    );
+    if (draft == null) return;
+    final controller = ref.read(leaveControllerProvider.notifier);
+    try {
+      if (mode == LeaveSheetMode.edit) {
+        await controller.edit(
+          item.id,
+          leaveTypeId: draft.leaveTypeId,
+          startDate: draft.startDate,
+          endDate: draft.endDate,
+          reason: draft.reason,
+          days: draft.days,
+        );
+      } else {
+        await controller.create(
+          leaveTypeId: draft.leaveTypeId,
+          startDate: draft.startDate,
+          endDate: draft.endDate,
+          reason: draft.reason,
+          days: draft.days,
+        );
+      }
+      if (context.mounted) {
+        final message = mode == LeaveSheetMode.edit ? l10n.leaveRequestUpdated : l10n.leaveRequestSubmitted;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+      }
+    }
+  }
+
+  Future<void> _cancel(BuildContext context, WidgetRef ref, LeaveRequestItem item) async {
+    final l10n = context.l10n;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.cancelLeaveConfirmTitle),
+        content: Text(l10n.cancelLeaveConfirmBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(l10n.keepRequest)),
+          TextButton(onPressed: () => Navigator.pop(dialogContext, true), child: Text(l10n.cancelRequest)),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await ref.read(leaveControllerProvider.notifier).cancel(item.id);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.leaveRequestCancelled)));
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+      }
+    }
+  }
+
   Future<void> _requestCorrection(BuildContext context, WidgetRef ref, LeaveState state) async {
     final l10n = context.l10n;
     final draft = await showAttendanceCorrectionSheet(context, blockedDateKeys: state.blockedCorrectionDateKeys);
@@ -125,7 +199,13 @@ class LeavePage extends ConsumerWidget {
                     padding: const EdgeInsets.only(bottom: 12),
                     child: _LeaveCard(
                       item: r,
-                      onCancel: r.status == 'PENDING' ? () => ref.read(leaveControllerProvider.notifier).cancel(r.id) : null,
+                      onEdit: r.status == 'PENDING'
+                          ? () => _openExisting(context, ref, state, r, LeaveSheetMode.edit)
+                          : null,
+                      onCancel: r.status == 'PENDING' ? () => _cancel(context, ref, r) : null,
+                      onRerequest: r.status == 'CANCELLED' || r.status == 'REJECTED'
+                          ? () => _openExisting(context, ref, state, r, LeaveSheetMode.rerequest)
+                          : null,
                     ),
                   ),
                 ),
@@ -319,9 +399,18 @@ class _BalanceCard extends StatelessWidget {
                       child: Row(
                         children: [
                           Expanded(
-                            child: Text(
-                              '${dateFmt.format(bucket.periodStart)} – ${dateFmt.format(bucket.periodEnd)}',
-                              style: TextStyle(color: colors.textSecondary, fontSize: 12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${dateFmt.format(bucket.periodStart)} – ${dateFmt.format(bucket.periodEnd)}',
+                                  style: TextStyle(color: colors.textSecondary, fontSize: 12),
+                                ),
+                                Text(
+                                  l10n.annualLeaveExpires(formatLeaveDays(bucket.remaining), dateFmt.format(bucket.expiresOn)),
+                                  style: TextStyle(color: colors.textSecondary, fontSize: 11),
+                                ),
+                              ],
                             ),
                           ),
                           Text(
@@ -398,16 +487,18 @@ class _Metric extends StatelessWidget {
 }
 
 class _LeaveCard extends StatelessWidget {
-  const _LeaveCard({required this.item, this.onCancel});
+  const _LeaveCard({required this.item, this.onEdit, this.onCancel, this.onRerequest});
   final LeaveRequestItem item;
+  final VoidCallback? onEdit;
   final VoidCallback? onCancel;
+  final VoidCallback? onRerequest;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.appColors;
     final locale = Localizations.localeOf(context).toString();
-    final days = item.numberOfDays.toStringAsFixed(item.numberOfDays % 1 == 0 ? 0 : 1);
+    final days = formatLeaveDays(item.numberOfDays);
 
     return AppCard(
       child: Column(
@@ -459,12 +550,31 @@ class _LeaveCard extends StatelessWidget {
               child: Text(l10n.adminNote(item.decisionReason!)),
             ),
           ],
-          if (onCancel != null) ...[
+          if (onEdit != null || onCancel != null || onRerequest != null) ...[
             const SizedBox(height: 12),
-            TextButton.icon(
-              onPressed: onCancel,
-              icon: const Icon(Icons.close_rounded),
-              label: Text(l10n.cancelRequest),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                if (onEdit != null)
+                  TextButton.icon(
+                    onPressed: onEdit,
+                    icon: const Icon(Icons.edit_outlined),
+                    label: Text(l10n.edit),
+                  ),
+                if (onCancel != null)
+                  TextButton.icon(
+                    onPressed: onCancel,
+                    icon: const Icon(Icons.close_rounded),
+                    label: Text(l10n.cancelRequest),
+                  ),
+                if (onRerequest != null)
+                  TextButton.icon(
+                    onPressed: onRerequest,
+                    icon: const Icon(Icons.replay_rounded),
+                    label: Text(l10n.requestAgain),
+                  ),
+              ],
             ),
           ],
         ],

@@ -1241,4 +1241,402 @@ class AppLocalizationsEn extends AppLocalizations {
   String reportFrom(String name) {
     return 'From $name';
   }
+
+  @override
+  String get editLeaveRequest => 'Edit leave request';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get requestAgain => 'Request again';
+
+  @override
+  String get leaveRequestUpdated => 'Leave request updated.';
+
+  @override
+  String get leaveRequestCancelled => 'Leave request cancelled.';
+
+  @override
+  String get cancelLeaveConfirmTitle => 'Cancel this leave request?';
+
+  @override
+  String get cancelLeaveConfirmBody =>
+      'It will be withdrawn and no longer shown to your manager. You can request it again later.';
+
+  @override
+  String get keepRequest => 'Keep request';
+
+  @override
+  String get navTaskOperations => 'Task Operations';
+
+  @override
+  String tasksGreetingMorning(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String tasksGreetingAfternoon(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String tasksGreetingEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get tasksWelcomeSubtitle =>
+      'List this week\'s tasks and sub-tasks for the team meeting.';
+
+  @override
+  String tasksWeekNumber(int number) {
+    return 'Week $number';
+  }
+
+  @override
+  String get tasksThisWeek => 'This week';
+
+  @override
+  String get tasksPickWeek => 'Choose a week';
+
+  @override
+  String get tasksAddTask => 'Add task';
+
+  @override
+  String get tasksEditTask => 'Edit task';
+
+  @override
+  String get tasksEmptyTitle => 'No tasks for this week';
+
+  @override
+  String get tasksEmptyBody =>
+      'Add the projects you\'re working on this week and break them into sub-tasks.';
+
+  @override
+  String get tasksStatusAll => 'All';
+
+  @override
+  String get tasksStatusPlanned => 'Planned';
+
+  @override
+  String get tasksStatusInProgress => 'In progress';
+
+  @override
+  String get tasksStatusDone => 'Done';
+
+  @override
+  String get tasksStatusBlocked => 'Blocked';
+
+  @override
+  String get tasksPriorityLow => 'Low';
+
+  @override
+  String get tasksPriorityMedium => 'Medium';
+
+  @override
+  String get tasksPriorityHigh => 'High';
+
+  @override
+  String tasksPriorityLabel(String priority) {
+    return 'Priority: $priority';
+  }
+
+  @override
+  String get tasksFieldWeek => 'Week';
+
+  @override
+  String get tasksFieldTitle => 'Task / project';
+
+  @override
+  String get tasksFieldDescription => 'Details';
+
+  @override
+  String get tasksFieldCategory => 'Project / category';
+
+  @override
+  String get tasksFieldAssignees => 'Lead / team';
+
+  @override
+  String get tasksAssigneesHint => 'e.g. Lead: Samuel · Fikadu, Dawit';
+
+  @override
+  String get tasksFieldStatus => 'Status';
+
+  @override
+  String get tasksFieldPriority => 'Priority';
+
+  @override
+  String get tasksFieldPlannedHours => 'Planned hours';
+
+  @override
+  String get tasksFieldActualHours => 'Actual hours';
+
+  @override
+  String get tasksFieldRemarks => 'Remarks';
+
+  @override
+  String get tasksSubtasks => 'Sub-tasks';
+
+  @override
+  String get tasksAddSubtask => 'Add sub-task';
+
+  @override
+  String get tasksSubtaskHint => 'Type a sub-task and press Enter';
+
+  @override
+  String get tasksEditSubtask => 'Edit sub-task';
+
+  @override
+  String tasksSubtasksDone(int done, int total) {
+    return '$done/$total done';
+  }
+
+  @override
+  String get tasksHoursInvalid => 'Use a number from 0 to 168';
+
+  @override
+  String get tasksTitleRequired => 'Enter a task title';
+
+  @override
+  String get tasksSaved => 'Task saved';
+
+  @override
+  String tasksAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks added',
+      one: '1 task added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tasksDeleted => 'Task deleted';
+
+  @override
+  String get tasksUndo => 'Undo';
+
+  @override
+  String get tasksRestore => 'Restore';
+
+  @override
+  String get tasksRestored => 'Task restored';
+
+  @override
+  String get tasksDeleteConfirmTitle => 'Delete this task?';
+
+  @override
+  String get tasksDeleteConfirmBody =>
+      'It will be removed from your sheet together with its sub-tasks. The deletion is kept in your activity log and can be undone.';
+
+  @override
+  String get tasksDeleteSubtaskConfirmTitle => 'Delete this sub-task?';
+
+  @override
+  String get tasksDuplicateNextWeek => 'Copy to next week';
+
+  @override
+  String get tasksCopiedNextWeek => 'Copied to next week';
+
+  @override
+  String get tasksCarryOver => 'Carry over unfinished tasks from last week';
+
+  @override
+  String get tasksCarryOverNone => 'Last week has no unfinished tasks.';
+
+  @override
+  String tasksCarryOverConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Copy $count unfinished tasks (with their open sub-tasks) from last week into this week?',
+      one:
+          'Copy 1 unfinished task (with its open sub-tasks) from last week into this week?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tasksCarryOverAction => 'Copy';
+
+  @override
+  String get tasksShowDeleted => 'Show deleted tasks';
+
+  @override
+  String get tasksActivityLog => 'Activity log';
+
+  @override
+  String get tasksLogSubtitle => 'Every change to this week\'s tasks.';
+
+  @override
+  String get tasksLogEmpty => 'No changes for this week yet.';
+
+  @override
+  String get tasksLogCreated => 'Added';
+
+  @override
+  String get tasksLogUpdated => 'Edited';
+
+  @override
+  String get tasksLogDeleted => 'Deleted';
+
+  @override
+  String get tasksLogRestored => 'Restored';
+
+  @override
+  String tasksLogSubtaskOf(String parent) {
+    return 'Sub-task of $parent';
+  }
+
+  @override
+  String get tasksLate => 'Late';
+
+  @override
+  String get tasksLateHint => 'Added after the week ended';
+
+  @override
+  String get tasksSummaryTasks => 'Tasks';
+
+  @override
+  String get tasksSummaryHours => 'Hours';
+
+  @override
+  String get tasksSearchHint => 'Search tasks';
+
+  @override
+  String get tasksMore => 'More options';
+
+  @override
+  String get tasksDeletedLabel => 'Deleted';
+
+  @override
+  String get tasksMyTasks => 'My tasks';
+
+  @override
+  String get tasksMyTeam => 'My team';
+
+  @override
+  String get tasksMeeting => 'Meeting';
+
+  @override
+  String get tasksMeetingReview => 'Meeting review';
+
+  @override
+  String get tasksMeetingOutcome => 'Outcome';
+
+  @override
+  String get tasksMeetingDone => 'Done';
+
+  @override
+  String get tasksMeetingPartial => 'Partial';
+
+  @override
+  String get tasksMeetingNotDone => 'Not done';
+
+  @override
+  String get tasksMeetingNotReviewed => 'Not reviewed';
+
+  @override
+  String get tasksReviewWeek => 'Review week';
+
+  @override
+  String get tasksEditReview => 'Edit review';
+
+  @override
+  String get tasksClearReview => 'Clear review';
+
+  @override
+  String get tasksGeneralNote => 'General note';
+
+  @override
+  String get tasksGeneralNoteHint =>
+      'Feedback and next steps. The employee sees this.';
+
+  @override
+  String get tasksPrivateNote => 'Private note';
+
+  @override
+  String get tasksPrivateNoteHint => 'Only you and admins can see this.';
+
+  @override
+  String get tasksReviewSaved => 'Meeting review saved';
+
+  @override
+  String get tasksReviewCleared => 'Meeting review cleared';
+
+  @override
+  String get tasksReviewPickOutcome => 'Choose Done, Partial or Not done';
+
+  @override
+  String tasksReviewedBy(String name) {
+    return 'Reviewed by $name';
+  }
+
+  @override
+  String tasksSupervisorLine(String name) {
+    return 'Supervisor: $name';
+  }
+
+  @override
+  String tasksTeamReviewed(int reviewed, int total) {
+    return '$reviewed of $total reviewed';
+  }
+
+  @override
+  String get tasksTeamEmpty => 'No direct reports';
+
+  @override
+  String get tasksTeamNoTasks => 'No tasks this week';
+
+  @override
+  String get tasksTeamSheetEmpty => 'No tasks for this week yet.';
+
+  @override
+  String get tasksComposerHint => 'Add a task…';
+
+  @override
+  String get tasksComposerNextHint => 'Next task';
+
+  @override
+  String get tasksComposerSubtaskHint => 'Sub-task';
+
+  @override
+  String get tasksComposerKeys =>
+      'Keyboard: Enter new line · Tab one level in · Shift+Tab back · Ctrl+Enter save';
+
+  @override
+  String get tasksComposerIndent => 'Sub-task';
+
+  @override
+  String get tasksComposerOutdent => 'Back';
+
+  @override
+  String get tasksComposerNewLine => 'New line';
+
+  @override
+  String get tasksComposerRemoveLine => 'Remove';
+
+  @override
+  String get tasksShowSubtasks => 'Show sub-tasks';
+
+  @override
+  String get tasksHideSubtasks => 'Hide sub-tasks';
+
+  @override
+  String tasksComposerSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Save $count tasks',
+      one: 'Save 1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tasksComposerEmptyBody =>
+      'Type your first task in the list above. New line adds the next one, Sub-task moves it one level in (up to three levels).';
 }
